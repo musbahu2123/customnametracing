@@ -1,0 +1,114 @@
+{
+  "site": {
+    "name": "Custom Name Tracing",
+    "tagline": "Kostenlose ausdruckbare Namensschreib-Arbeitsblätter",
+    "domain": "customnametracing.com",
+    "description": "Erstelle in Sekunden ein kostenloses Namensschreib-Arbeitsblatt. Namen eingeben, Stil wählen, druckfertiges PDF herunterladen. Keine Anmeldung, keine E-Mail."
+  },
+  "nav": {
+    "home": "Start",
+    "worksheets": "Arbeitsblätter",
+    "nameTracing": "Namensschreiben",
+    "letterTracing": "Buchstabenschreiben",
+    "numberTracing": "Zahlenschreiben",
+    "cursive": "Schreibschrift-Namensschreiben",
+    "dotted": "Gepunktetes Namensschreiben",
+    "withLines": "Namensschreiben mit Linien",
+    "preschool": "Vorschule",
+    "kindergarten": "Kindergarten",
+    "printable": "Ausdruckbar",
+    "forTeachers": "Für Lehrer",
+    "pricing": "Preise",
+    "blog": "Blog",
+    "about": "Über uns"
+  },
+  "actions": {
+    "print": "Arbeitsblatt drucken",
+    "download": "PDF herunterladen",
+    "subscribe": "Abonnieren"
+  },
+  "footer": {
+    "copyright": "Alle Rechte vorbehalten.",
+    "fromMakers": "Von den Machern von",
+    "worksheets": "Arbeitsblätter",
+    "site": "Website",
+    "legal": "Rechtliches",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen"
+  },
+  "meta": {
+    "title": "Namensschreib-Generator - Kostenlose ausdruckbare Arbeitsblätter",
+    "description": "Erstelle in Sekunden ein kostenloses Namensschreib-Arbeitsblatt. Namen eingeben, Stil wählen, druckfertiges PDF herunterladen. Keine Anmeldung, keine E-Mail."
+  },
+  "hero": {
+    "eyebrow": "Geliebt von Eltern und Lehrern",
+    "title": "Namensschreib-Generator",
+    "subtitle1": "Namensschreib-Arbeitsblätter, die du in Sekunden ausdrucken kannst, ohne Anmeldung.",
+    "subtitle2": "Gib einen Namen ein, wähle Druck- oder Schreibschrift und lade ein druckfertiges PDF herunter. Unterstützt A4 und US Letter."
+  },
+  "badges": {
+    "free": "100% kostenlos",
+    "noSignup": "Keine Anmeldung",
+    "instantPdf": "Sofort-PDF"
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen",
+    "items": [
+      {
+        "q": "Ist dieser Namensschreib-Generator wirklich kostenlos?",
+        "a": "Ja. Der Einzelnamen-Generator ist für immer kostenlos, ohne Anmeldung und ohne E-Mail."
+      },
+      {
+        "q": "Für welches Alter ist dieser Namensschreib-Generator gedacht?",
+        "a": "Für 3 bis 7 Jahre. Zeilen und Buchstabengrößen lassen sich für Vorschule, Kindergarten oder erste Klasse anpassen."
+      },
+      {
+        "q": "Kann ich in A4 und US Letter drucken?",
+        "a": "Ja. Beide Papierformate werden unterstützt. Wähle das Format vor dem Drucken oder stelle es im Druckdialog deines Browsers ein."
+      },
+      {
+        "q": "Unterstützt ihr Schreibschrift und D'Nealian?",
+        "a": "Ja. Druckschrift, Schreibschrift und D'Nealian sind verfügbar. Jede verwendet korrekte Buchstabenformen, keine geneigte Druckschrift."
+      },
+      {
+        "q": "Speichert ihr die Namen, die ich eingebe?",
+        "a": "Nein. Namen werden nur verwendet, um dein Arbeitsblatt auf deinem eigenen Gerät zu erstellen. Sie werden nie gespeichert oder geteilt."
+      }
+    ]
+  },
+  "generator": {
+    "name": "Name",
+    "namePlaceholder": "Namen eingeben",
+    "style": "Stil",
+    "stylePrint": "Druckschrift",
+    "styleCursive": "Schreibschrift",
+    "styleDnealian": "D'Nealian",
+    "ink": "Tinte",
+    "inkDotted": "Gepunktet",
+    "inkOutline": "Umriss",
+    "inkFaded": "Verblasst",
+    "inkSolid": "Durchgezogen",
+    "inkBlank": "Leer",
+    "lines": "Linien",
+    "linesStandard": "Standard",
+    "linesBlueRedBlue": "Blau-Rot-Blau",
+    "linesSkyGrassWorm": "Himmel-Gras-Wurm",
+    "paper": "Papier",
+    "paperLetter": "US Letter",
+    "paperA4": "A4",
+    "rows": "Zeilen",
+    "solid": "Ausgefüllt",
+    "blank": "Leer",
+    "print": "Arbeitsblatt drucken",
+    "privacyNote": "Keine Anmeldung, keine E-Mail. Namen werden nie gespeichert.",
+    "letterSize": "Buchstabengröße",
+    "letterSizeSmall": "Klein",
+    "letterSizeMedium": "Mittel",
+    "letterSizeLarge": "Groß",
+    "showGuides": "Schreiblinien anzeigen",
+    "previewTitle": "Arbeitsblatt-Vorschau"
+  },
+  "worksheet": {
+    "titleSuffix": "Namensschreib-Arbeitsblatt"
+  }
+}

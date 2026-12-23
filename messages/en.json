@@ -1,0 +1,114 @@
+{
+  "site": {
+    "name": "Custom Name Tracing",
+    "tagline": "Free printable name tracing worksheets",
+    "domain": "customnametracing.com",
+    "description": "Create a free name tracing generator worksheet in seconds. Type a name, pick a style, download a print-ready PDF. No signup, no email."
+  },
+  "nav": {
+    "home": "Home",
+    "worksheets": "Worksheets",
+    "nameTracing": "Name Tracing",
+    "letterTracing": "Letter Tracing",
+    "numberTracing": "Number Tracing",
+    "cursive": "Cursive Name Tracing",
+    "dotted": "Dotted Name Tracing",
+    "withLines": "Name Tracing With Lines",
+    "preschool": "Preschool",
+    "kindergarten": "Kindergarten",
+    "printable": "Printable",
+    "forTeachers": "For Teachers",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "about": "About"
+  },
+  "actions": {
+    "print": "Print worksheet",
+    "download": "Download PDF",
+    "subscribe": "Subscribe"
+  },
+  "footer": {
+  "copyright": "All rights reserved.",
+  "fromMakers": "From the makers of",
+  "worksheets": "Worksheets",
+  "site": "Site",
+  "legal": "Legal",
+  "privacy": "Privacy",
+  "terms": "Terms"
+},
+  "meta": {
+    "title": "Name Tracing Generator - Free Printable Worksheets",
+    "description": "Create a free name tracing generator worksheet in seconds. Type a name, pick a style, download a print-ready PDF. No signup, no email."
+  },
+  "hero": {
+    "eyebrow": "Loved by parents and teachers",
+    "title": "Name Tracing Generator",
+    "subtitle1": "Name tracing generator worksheets you can print in seconds, no signup required.",
+    "subtitle2": "Type any name, choose print or cursive, and download a print-ready PDF. Supports A4 and US Letter."
+  },
+  "badges": {
+    "free": "100% Free",
+    "noSignup": "No Signup",
+    "instantPdf": "Instant PDF"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "Is this name tracing generator really free?",
+        "a": "Yes. The single-name generator is free forever, with no signup and no email required."
+      },
+      {
+        "q": "What ages is this name tracing generator for?",
+        "a": "Ages 3 to 7. The rows and letter sizes can be adjusted for pre-K, kindergarten, or first grade."
+      },
+      {
+        "q": "Can I print in A4 and US Letter?",
+        "a": "Yes. Both paper sizes are supported. Choose the size before printing, or set it in your browser print dialog."
+      },
+      {
+        "q": "Do you support cursive and D'Nealian?",
+        "a": "Yes. Print, cursive, and D'Nealian styles are available. Each one uses correct letter formation, not a slanted print font."
+      },
+      {
+        "q": "Do you store the names I type?",
+        "a": "No. Names are used only to render your worksheet on your own device. They are never stored or shared."
+      }
+    ]
+  },
+  "generator": {
+    "name": "Name",
+    "namePlaceholder": "Type a name",
+    "style": "Style",
+    "stylePrint": "Print",
+    "styleCursive": "Cursive",
+    "styleDnealian": "D'Nealian",
+    "ink": "Ink",
+    "inkDotted": "Dotted",
+    "inkOutline": "Outline",
+    "inkFaded": "Faded",
+    "inkSolid": "Solid",
+    "inkBlank": "Blank",
+    "lines": "Lines",
+    "linesStandard": "Standard",
+    "linesBlueRedBlue": "Blue-Red-Blue",
+    "linesSkyGrassWorm": "Sky-Grass-Worm",
+    "paper": "Paper",
+    "paperLetter": "US Letter",
+    "paperA4": "A4",
+    "rows": "Rows",
+    "solid": "Solid",
+    "blank": "Blank",
+    "print": "Print worksheet",
+    "privacyNote": "No signup, no email. Names are never stored.",
+    "letterSize": "Letter size",
+    "letterSizeSmall": "Small",
+    "letterSizeMedium": "Medium",
+    "letterSizeLarge": "Large",
+    "showGuides": "Show writing lines",
+    "previewTitle": "Worksheet preview"
+  },
+  "worksheet": {
+    "titleSuffix": "Name Tracing Worksheet"
+  }
+}

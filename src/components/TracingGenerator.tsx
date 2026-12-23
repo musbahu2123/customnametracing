@@ -1,0 +1,356 @@
+// src/components/TracingGenerator.tsx
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  renderWorksheetHtml,
+  type FontSize,
+  type Ink,
+  type LineStyle,
+  type Mode,
+  type Style,
+} from "@/lib/renderWorksheet";
+import { track } from "@/lib/analytics";
+import StylePicker from "@/components/StylePicker";
+import LineStylePicker from "@/components/LineStylePicker";
+import WorksheetPreview from "@/components/WorksheetPreview";
+import PrintButton from "@/components/PrintButton";
+
+interface TracingGeneratorProps {
+  mode?: Mode;
+  initialName?: string;
+  defaultStyle?: Style;
+  defaultInk?: Ink;
+  defaultLineStyle?: LineStyle;
+  defaultRows?: number;
+  defaultPaper?: "A4" | "Letter";
+  defaultFontSize?: FontSize;
+  defaultShowGuides?: boolean;
+  watermark?: boolean;
+}
+
+export default function TracingGenerator({
+  mode = "name",
+  initialName,
+  defaultStyle = "print",
+  defaultInk = "dotted",
+  defaultLineStyle = "standard",
+  defaultRows = 6,
+  defaultPaper = "Letter",
+  defaultFontSize = "medium",
+  defaultShowGuides = true,
+  watermark = true,
+}: TracingGeneratorProps) {
+  const t = useTranslations("generator");
+  const tw = useTranslations("worksheet");
+  const locale = useLocale();
+
+  const [name, setName] = useState(initialName ?? "Emma");
+  const [style, setStyle] = useState<Style>(defaultStyle);
+  const [ink, setInk] = useState<Ink>(defaultInk);
+  const [lineStyle, setLineStyle] = useState<LineStyle>(defaultLineStyle);
+  const [rows, setRows] = useState(defaultRows);
+  const [referenceRows, setReferenceRows] = useState(1);
+  const [blankRows, setBlankRows] = useState(1);
+  const [paper, setPaper] = useState<"A4" | "Letter">(defaultPaper);
+  const [fontSize, setFontSize] = useState<FontSize>(defaultFontSize);
+  const [showGuides, setShowGuides] = useState(defaultShowGuides);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("name");
+    if (fromUrl && fromUrl.length <= 20) {
+      setName(fromUrl);
+    }
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const trimmed = name.trim();
+    if (trimmed) {
+      params.set("name", trimmed);
+    } else {
+      params.delete("name");
+    }
+    const qs = params.toString();
+    const nextUrl = qs
+      ? `${window.location.pathname}?${qs}`
+      : window.location.pathname;
+    window.history.replaceState({}, "", nextUrl);
+  }, [name]);
+
+  const html = useMemo(
+    () =>
+      renderWorksheetHtml({
+        text: name.trim() || " ",
+        mode,
+        style,
+        ink,
+        lineStyle,
+        rows,
+        referenceRows,
+        blankRows,
+        paper,
+        watermark,
+        fontSize,
+        showGuides,
+        locale,
+        titleSuffix: tw("titleSuffix"),
+      }),
+    [
+      name,
+      mode,
+      style,
+      ink,
+      lineStyle,
+      rows,
+      referenceRows,
+      blankRows,
+      paper,
+      watermark,
+      fontSize,
+      showGuides,
+      locale,
+      tw,
+    ],
+  );
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      track("worksheet_preview_rendered", {
+        metadata: {
+          mode,
+          style,
+          ink,
+          lineStyle,
+          rows,
+          paper,
+          nameLength: name.trim().length,
+        },
+      });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [html, mode, style, ink, lineStyle, rows, paper, name]);
+
+  const handleBeforePrint = () => {
+    track("print_dialog_opened", {
+      metadata: {
+        mode,
+        style,
+        ink,
+        lineStyle,
+        rows,
+        paper,
+        nameLength: name.trim().length,
+      },
+    });
+  };
+
+  const aspectRatio = paper === "A4" ? "210 / 297" : "8.5 / 11";
+
+  return (
+    <div className="grid md:grid-cols-[2fr_3fr] gap-6 items-start">
+      <div className="space-y-3">
+        <div>
+          <label
+            htmlFor="name-input"
+            className="block text-xs font-bold text-ink mb-1"
+          >
+            {t("name")}
+          </label>
+          <input
+            id="name-input"
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value.slice(0, 20))}
+            maxLength={20}
+            className="w-full rounded-lg border-2 border-line px-3 py-2 text-base text-ink focus:outline-none focus:border-violet"
+            placeholder={t("namePlaceholder")}
+          />
+        </div>
+
+        <div>
+          <span className="block text-xs font-bold text-ink mb-1">
+            {t("style")}
+          </span>
+          <StylePicker value={style} onChange={setStyle} />
+        </div>
+
+        <div>
+          <span className="block text-xs font-bold text-ink mb-1">
+            {t("lines")}
+          </span>
+          <LineStylePicker value={lineStyle} onChange={setLineStyle} />
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <label
+              htmlFor="ink-select"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("ink")}
+            </label>
+            <select
+              id="ink-select"
+              value={ink}
+              onChange={(e) => setInk(e.target.value as Ink)}
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            >
+              <option value="dotted">{t("inkDotted")}</option>
+              <option value="outline">{t("inkOutline")}</option>
+              <option value="faded">{t("inkFaded")}</option>
+              <option value="solid">{t("inkSolid")}</option>
+              <option value="blank">{t("inkBlank")}</option>
+            </select>
+          </div>
+          <div>
+            <label
+              htmlFor="paper-select"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("paper")}
+            </label>
+            <select
+              id="paper-select"
+              value={paper}
+              onChange={(e) => setPaper(e.target.value as "A4" | "Letter")}
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            >
+              <option value="Letter">{t("paperLetter")}</option>
+              <option value="A4">{t("paperA4")}</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <label
+              htmlFor="font-size-select"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("letterSize")}
+            </label>
+            <select
+              id="font-size-select"
+              value={fontSize}
+              onChange={(e) => setFontSize(e.target.value as FontSize)}
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            >
+              <option value="small">{t("letterSizeSmall")}</option>
+              <option value="medium">{t("letterSizeMedium")}</option>
+              <option value="large">{t("letterSizeLarge")}</option>
+            </select>
+          </div>
+          <div className="flex items-end pb-1.5">
+            <label
+              htmlFor="show-guides"
+              className="flex items-center gap-2 text-sm font-semibold text-ink cursor-pointer"
+            >
+              <input
+                id="show-guides"
+                type="checkbox"
+                checked={showGuides}
+                onChange={(e) => setShowGuides(e.target.checked)}
+                className="h-4 w-4 rounded border-line text-violet focus:ring-violet"
+              />
+              {t("showGuides")}
+            </label>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <div>
+            <label
+              htmlFor="rows-input"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("rows")}
+            </label>
+            <input
+              id="rows-input"
+              type="number"
+              min={3}
+              max={12}
+              value={rows}
+              onChange={(e) =>
+                setRows(Math.max(3, Math.min(12, Number(e.target.value) || 6)))
+              }
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="ref-input"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("solid")}
+            </label>
+            <input
+              id="ref-input"
+              type="number"
+              min={0}
+              max={rows}
+              value={referenceRows}
+              onChange={(e) =>
+                setReferenceRows(
+                  Math.max(0, Math.min(rows, Number(e.target.value) || 0)),
+                )
+              }
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            />
+          </div>
+          <div>
+            <label
+              htmlFor="blank-input"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("blank")}
+            </label>
+            <input
+              id="blank-input"
+              type="number"
+              min={0}
+              max={rows}
+              value={blankRows}
+              onChange={(e) =>
+                setBlankRows(
+                  Math.max(0, Math.min(rows, Number(e.target.value) || 0)),
+                )
+              }
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            />
+          </div>
+        </div>
+
+        <PrintButton
+          iframeRef={iframeRef}
+          metadata={{
+            mode,
+            style,
+            ink,
+            lineStyle,
+            rows,
+            paper,
+            nameLength: name.trim().length,
+          }}
+          label={t("print")}
+        />
+
+        <p className="text-xs text-ink-soft">{t("privacyNote")}</p>
+      </div>
+
+      <div>
+        <WorksheetPreview
+          html={html}
+          iframeRef={iframeRef}
+          onBeforePrint={handleBeforePrint}
+          title={t("previewTitle")}
+          style={{ aspectRatio }}
+        />
+      </div>
+    </div>
+  );
+}

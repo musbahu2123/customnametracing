@@ -1,0 +1,114 @@
+{
+  "site": {
+    "name": "Custom Name Tracing",
+    "tagline": "Hojas de caligrafía con nombres para imprimir gratis",
+    "domain": "customnametracing.com",
+    "description": "Crea una hoja de caligrafía con nombre gratis en segundos. Escribe un nombre, elige un estilo y descarga un PDF listo para imprimir. Sin registro, sin correo."
+  },
+  "nav": {
+    "home": "Inicio",
+    "worksheets": "Hojas",
+    "nameTracing": "Caligrafía de Nombres",
+    "letterTracing": "Caligrafía de Letras",
+    "numberTracing": "Caligrafía de Números",
+    "cursive": "Caligrafía Cursiva",
+    "dotted": "Caligrafía Punteada",
+    "withLines": "Caligrafía con Líneas",
+    "preschool": "Preescolar",
+    "kindergarten": "Jardín de Infancia",
+    "printable": "Para Imprimir",
+    "forTeachers": "Para Maestros",
+    "pricing": "Precios",
+    "blog": "Blog",
+    "about": "Acerca de"
+  },
+  "actions": {
+    "print": "Imprimir hoja",
+    "download": "Descargar PDF",
+    "subscribe": "Suscribirse"
+  },
+  "footer": {
+  "copyright": "Todos los derechos reservados.",
+  "fromMakers": "De los creadores de",
+  "worksheets": "Hojas",
+  "site": "Sitio",
+  "legal": "Legal",
+  "privacy": "Privacidad",
+  "terms": "Términos"
+},
+  "meta": {
+    "title": "Generador de Caligrafía de Nombres - Hojas para Imprimir Gratis",
+    "description": "Crea una hoja de caligrafía con nombre gratis en segundos. Escribe un nombre, elige un estilo y descarga un PDF listo para imprimir. Sin registro, sin correo."
+  },
+  "hero": {
+    "eyebrow": "Amado por padres y maestros",
+    "title": "Generador de Caligrafía de Nombres",
+    "subtitle1": "Hojas de caligrafía con nombres para imprimir en segundos, sin necesidad de registro.",
+    "subtitle2": "Escribe cualquier nombre, elige imprenta o cursiva y descarga un PDF listo para imprimir. Compatible con A4 y Carta."
+  },
+  "badges": {
+    "free": "100% Gratis",
+    "noSignup": "Sin Registro",
+    "instantPdf": "PDF Instantáneo"
+  },
+  "faq": {
+    "title": "Preguntas Frecuentes",
+    "items": [
+      {
+        "q": "¿Este generador de caligrafía de nombres es realmente gratis?",
+        "a": "Sí. El generador de un nombre es gratis para siempre, sin registro y sin correo."
+      },
+      {
+        "q": "¿Para qué edades sirve este generador?",
+        "a": "De 3 a 7 años. Las líneas y el tamaño de las letras se pueden ajustar para preescolar, jardín de infancia o primer grado."
+      },
+      {
+        "q": "¿Puedo imprimir en A4 y Carta?",
+        "a": "Sí. Se admiten ambos tamaños de papel. Elige el tamaño antes de imprimir o configúralo en el cuadro de impresión del navegador."
+      },
+      {
+        "q": "¿Admiten cursiva y D'Nealian?",
+        "a": "Sí. Los estilos imprenta, cursiva y D'Nealian están disponibles. Cada uno usa la formación correcta de las letras, no una fuente inclinada."
+      },
+      {
+        "q": "¿Guardan los nombres que escribo?",
+        "a": "No. Los nombres solo se usan para generar tu hoja en tu propio dispositivo. Nunca se almacenan ni se comparten."
+      }
+    ]
+  },
+  "generator": {
+    "name": "Nombre",
+    "namePlaceholder": "Escribe un nombre",
+    "style": "Estilo",
+    "stylePrint": "Imprenta",
+    "styleCursive": "Cursiva",
+    "styleDnealian": "D'Nealian",
+    "ink": "Trazo",
+    "inkDotted": "Punteado",
+    "inkOutline": "Contorno",
+    "inkFaded": "Desvanecido",
+    "inkSolid": "Sólido",
+    "inkBlank": "En blanco",
+    "lines": "Líneas",
+    "linesStandard": "Estándar",
+    "linesBlueRedBlue": "Azul-Rojo-Azul",
+    "linesSkyGrassWorm": "Cielo-Pasto-Gusano",
+    "paper": "Papel",
+    "paperLetter": "Carta (EE. UU.)",
+    "paperA4": "A4",
+    "rows": "Filas",
+    "solid": "Sólidas",
+    "blank": "En blanco",
+    "print": "Imprimir hoja",
+    "privacyNote": "Sin registro, sin correo. Los nombres nunca se almacenan.",
+    "letterSize": "Tamaño de letra",
+    "letterSizeSmall": "Pequeño",
+    "letterSizeMedium": "Mediano",
+    "letterSizeLarge": "Grande",
+    "showGuides": "Mostrar líneas de escritura",
+    "previewTitle": "Vista previa de la hoja"
+  },
+  "worksheet": {
+    "titleSuffix": "Hoja de Caligrafía de Nombre"
+  }
+}
