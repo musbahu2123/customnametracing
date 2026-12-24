@@ -7,6 +7,8 @@ import {
   getPublishedBlogPostBySlug,
   getRelatedBlogPosts,
 } from "@/lib/blogPosts";
+import { processContent } from "@/lib/blogToc";
+import BlogSponsoredLinks from "@/components/BlogSponsoredLinks";
 
 export const instant = false;
 
@@ -77,6 +79,7 @@ export default async function BlogPostPage({
   const related = await getRelatedBlogPosts(slug, post.category, 3);
   const canonicalUrl = `${SITE_URL}/${locale}/blog/${post.slug}`;
   const date = formatDate(post.publishedAt ?? post.createdAt, locale);
+  const { html, toc } = processContent(post.content);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -140,71 +143,96 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
       />
 
-      <section className="py-8 md:py-12 bg-paper">
-        <div className="max-w-3xl mx-auto px-4">
-          <nav className="text-sm text-ink-soft mb-6">
-            <Link href={`/${locale}`} className="hover:text-violet">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href={`/${locale}/blog`} className="hover:text-violet">
-              Blog
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-ink">{post.title}</span>
-          </nav>
-
-          <div className="flex items-center gap-2 mb-4">
-            <span className="text-xs font-semibold text-violet bg-lilac rounded-full px-2 py-0.5">
-              {post.category}
-            </span>
-          </div>
-
-          <h1 className="font-heading text-3xl md:text-4xl font-extrabold text-ink mb-4 leading-tight">
-            {post.title}
-          </h1>
-
-          <p className="text-lg text-ink-soft mb-6">{post.description}</p>
-
-          <div className="flex items-center gap-2 text-sm text-ink-soft pb-6 border-b-2 border-line">
-            <span>{post.readTime}</span>
-            {date && (
-              <>
-                <span aria-hidden="true">•</span>
-                <span>{date}</span>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {post.image && (
-        <section className="bg-paper">
-          <div className="max-w-3xl mx-auto px-4 pb-8">
-            <div className="rounded-card overflow-hidden border-2 border-line">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={post.image}
-                alt=""
-                className="w-full h-auto"
-                loading="eager"
-              />
-            </div>
-          </div>
-        </section>
-      )}
-
       <section className="py-8 md:py-12">
-        <div className="max-w-3xl mx-auto px-4">
-          {/*
-            Content is rendered from the admin TinyMCE editor and comes only
-            through blog.write scope. It is trusted HTML. Never expose this
-            page or its content endpoint to unauthenticated users.
-          */}
-          <article
-            className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-ink prose-p:text-ink-soft prose-li:text-ink-soft prose-strong:text-ink prose-a:text-violet prose-a:no-underline hover:prose-a:underline prose-blockquote:border-violet prose-blockquote:text-ink-soft"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+        <div className="max-w-6xl mx-auto px-4 grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+          {/* Sidebar: table of contents + sponsored tools */}
+          <aside className="order-2 lg:order-1">
+            <div className="space-y-6 lg:sticky lg:top-24">
+              {toc.length > 0 && (
+                <div className="hidden lg:block">
+                  <p className="mb-4 text-xs font-bold uppercase tracking-wide text-ink-soft">
+                    On this page
+                  </p>
+                  <nav aria-label="Table of contents">
+                    <ul className="space-y-2 border-l border-line pl-4 text-sm font-semibold text-ink-soft">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className={`block py-0.5 hover:text-violet transition-colors ${
+                              item.level === 3 ? "pl-3 text-xs" : ""
+                            }`}
+                          >
+                            {item.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                </div>
+              )}
+              <BlogSponsoredLinks locale={locale} />
+            </div>
+          </aside>
+
+          {/* Main article */}
+          <div className="order-1 lg:order-2 min-w-0">
+            <nav className="text-sm text-ink-soft mb-6">
+              <Link href={`/${locale}`} className="hover:text-violet">
+                Home
+              </Link>
+              <span className="mx-2">/</span>
+              <Link href={`/${locale}/blog`} className="hover:text-violet">
+                Blog
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="text-ink">{post.title}</span>
+            </nav>
+
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-xs font-semibold text-violet bg-lilac rounded-full px-2 py-0.5">
+                {post.category}
+              </span>
+            </div>
+
+            <h1 className="font-heading text-3xl md:text-4xl font-extrabold text-ink mb-4 leading-tight">
+              {post.title}
+            </h1>
+
+            <p className="text-lg text-ink-soft mb-6">{post.description}</p>
+
+            <div className="flex items-center gap-2 text-sm text-ink-soft pb-6 border-b-2 border-line">
+              <span>{post.readTime}</span>
+              {date && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>{date}</span>
+                </>
+              )}
+            </div>
+
+            {post.image && (
+              <div className="rounded-card overflow-hidden border-2 border-line mt-8">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={post.image}
+                  alt=""
+                  className="w-full h-auto"
+                  loading="eager"
+                />
+              </div>
+            )}
+
+            {/*
+              Content is rendered from the admin TinyMCE editor and comes only
+              through blog.write scope. It is trusted HTML. Never expose this
+              page or its content endpoint to unauthenticated users.
+            */}
+            <article
+              className="prose prose-lg max-w-none prose-headings:font-heading prose-headings:text-ink prose-headings:scroll-mt-24 prose-p:text-ink-soft prose-li:text-ink-soft prose-strong:text-ink prose-a:text-violet prose-a:no-underline hover:prose-a:underline prose-blockquote:border-violet prose-blockquote:text-ink-soft"
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
+          </div>
         </div>
       </section>
 

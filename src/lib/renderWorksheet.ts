@@ -27,6 +27,7 @@ export interface WorksheetConfig {
   watermark: boolean;
   fontSize?: FontSize;
   showGuides?: boolean;
+  columns?: number;
   locale?: string;
   titleSuffix?: string;
 }
@@ -189,6 +190,48 @@ function renderRow(
   `.trim();
 }
 
+function renderCell(
+  char: string,
+  style: Style,
+  ink: Ink,
+  lineStyle: LineStyle,
+  showGuides: boolean,
+): string {
+  const c = guidelineColors(lineStyle);
+  const escaped = escapeHtml(char);
+  const guides = showGuides
+    ? `
+      <div class="line line-top" style="border-color:${c.top};"></div>
+      <div class="line line-mid" style="border-color:${c.mid};"></div>
+      <div class="line line-bottom" style="border-color:${c.bottom};"></div>`
+    : "";
+  return `
+    <div class="cell">
+      ${guides}
+      <div class="text" contenteditable="true" spellcheck="false" style="${inkCss(style, ink)}">${escaped}</div>
+      <div class="start-dot"></div>
+    </div>
+  `.trim();
+}
+
+function renderGrid(
+  chars: string[],
+  columns: number,
+  rows: number,
+  style: Style,
+  ink: Ink,
+  lineStyle: LineStyle,
+  showGuides: boolean,
+): string {
+  const cells: string[] = [];
+  const count = rows * columns;
+  for (let i = 0; i < count; i++) {
+    const char = chars[i % chars.length];
+    cells.push(renderCell(char, style, ink, lineStyle, showGuides));
+  }
+  return `<div class="grid" style="--ws-cols:${columns};">${cells.join("")}</div>`;
+}
+
 export function renderWorksheetHtml(config: WorksheetConfig): string {
   const paper = PAPER[config.paper];
   const fontSize = FONT_SIZES[config.fontSize ?? "medium"];
@@ -206,7 +249,7 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
   for (let i = 0; i < referenceRows; i++) {
     const c = getRowContent(config, i);
     rowHtml.push(
-      renderRow(c.display, c.label, config.style, "solid", config.lineStyle, false, showGuides),
+      renderRow(c.display, c.label, config.style, config.ink, config.lineStyle, false, showGuides),
     );
   }
   for (let i = 0; i < inkRows; i++) {
@@ -236,6 +279,33 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
         showGuides,
       ),
     );
+  }
+
+  const columns = Math.max(1, Math.min(config.columns ?? 1, 6));
+  const isGrid =
+    (config.mode === "letters" || config.mode === "numbers") && columns > 1;
+
+  let bodyHtml: string;
+  if (isGrid) {
+    const defaultSource =
+      config.mode === "letters"
+        ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        : "0123456789";
+    const source = (config.text || defaultSource)
+      .toUpperCase()
+      .replace(/\s+/g, "");
+    const chars = source ? Array.from(source) : [" "];
+    bodyHtml = renderGrid(
+      chars,
+      columns,
+      total,
+      config.style,
+      config.ink,
+      config.lineStyle,
+      showGuides,
+    );
+  } else {
+    bodyHtml = rowHtml.join("");
   }
 
   const base = getBaseUrl();
@@ -344,6 +414,26 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
     border-radius: 50%;
     background: #d1d5db;
   }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ws-cols, 1), 1fr);
+    column-gap: 8mm;
+  }
+  .cell {
+    position: relative;
+    height: calc(var(--ws-font, 18mm) * var(--ws-row, 0.9));
+    margin-bottom: calc(var(--ws-font, 18mm) * 0.45);
+    page-break-inside: avoid;
+  }
+  .cell .text {
+    left: 2mm;
+    right: 2mm;
+    text-align: center;
+    outline: none;
+  }
+  .cell .start-dot {
+    left: 3mm;
+  }
   .watermark {
     position: absolute;
     bottom: 6mm;
@@ -390,11 +480,11 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
 </style>
 </head>
 <body>
-  <div class="sheet" style="--ws-font:${fontSize};--ws-top:${ruling.top};--ws-mid:${ruling.mid};--ws-row:${ruling.row};">
+  <div class="sheet" style="--ws-font:${fontSize};--ws-top:${ruling.top};--ws-mid:${ruling.mid};--ws-row:${ruling.row};--ws-cols:${columns};">
     <div class="sheet-header">
       <div class="sheet-title">${escapeHtml(titleText)}</div>
     </div>
-    ${rowHtml.join("")}
+    ${bodyHtml}
     ${watermarkHtml}
   </div>
   <script>
@@ -423,6 +513,21 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
       window.addEventListener('resize', fit);
       window.addEventListener('beforeprint', function () {
         root.style.setProperty('--fit-scale', '1');
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var grid = document.querySelector('.grid');
+      if (!grid) return;
+      grid.addEventListener('focusout', function (e) {
+        var t = e.target;
+        if (!t || !t.closest || !t.closest('.cell')) return;
+        var cells = Array.prototype.map.call(
+          grid.querySelectorAll('.cell .text'),
+          function (el) { return el.textContent || ''; }
+        );
+        window.parent.postMessage({ type: 'worksheet-edit', cells: cells }, '*');
       });
     })();
   </script>

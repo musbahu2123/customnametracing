@@ -40,6 +40,7 @@ export default function RichTextEditor({
     <div className="rounded-card border-2 border-line bg-surface overflow-hidden">
       <Editor
         tinymceScriptSrc="/tinymce/tinymce.min.js"
+        licenseKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
         value={value}
         onEditorChange={onChange}
         init={{

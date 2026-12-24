@@ -56,6 +56,9 @@ export default function TracingGenerator({
   const [paper, setPaper] = useState<"A4" | "Letter">(defaultPaper);
   const [fontSize, setFontSize] = useState<FontSize>(defaultFontSize);
   const [showGuides, setShowGuides] = useState(defaultShowGuides);
+  const [columns, setColumns] = useState(
+    mode === "letters" || mode === "numbers" ? 3 : 1,
+  );
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -96,6 +99,7 @@ export default function TracingGenerator({
         watermark,
         fontSize,
         showGuides,
+        columns,
         locale,
         titleSuffix: tw("titleSuffix"),
       }),
@@ -112,6 +116,7 @@ export default function TracingGenerator({
       watermark,
       fontSize,
       showGuides,
+      columns,
       locale,
       tw,
     ],
@@ -146,6 +151,10 @@ export default function TracingGenerator({
         nameLength: name.trim().length,
       },
     });
+  };
+
+  const handleEdit = (cells: string[]) => {
+    setName(cells.join("").slice(0, 20));
   };
 
   const aspectRatio = paper === "A4" ? "210 / 297" : "8.5 / 11";
@@ -325,6 +334,28 @@ export default function TracingGenerator({
           </div>
         </div>
 
+        {(mode === "letters" || mode === "numbers") && (
+          <div>
+            <label
+              htmlFor="columns-input"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("columns")}
+            </label>
+            <input
+              id="columns-input"
+              type="number"
+              min={1}
+              max={6}
+              value={columns}
+              onChange={(e) =>
+                setColumns(Math.max(1, Math.min(6, Number(e.target.value) || 1)))
+              }
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            />
+          </div>
+        )}
+
         <PrintButton
           iframeRef={iframeRef}
           metadata={{
@@ -347,6 +378,7 @@ export default function TracingGenerator({
           html={html}
           iframeRef={iframeRef}
           onBeforePrint={handleBeforePrint}
+          onEdit={handleEdit}
           title={t("previewTitle")}
           style={{ aspectRatio }}
         />

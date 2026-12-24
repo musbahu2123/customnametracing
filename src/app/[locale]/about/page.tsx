@@ -43,15 +43,69 @@ const TOOL_ICONS: Record<string, typeof PenLine> = {
 
 const FEATURE_ICONS = [Layers, Paintbrush, Ruler, FileText, List, Zap];
 
-interface FeaturedBadge {
+interface DirectoryBadge {
   name: string;
   url: string;
-  src?: string;
+  src?: string | null;
+  alt?: string;
+  width?: number;
+  height?: number;
+  badgeText?: string;
 }
 
-const FEATURED_ON: FeaturedBadge[] = [
-  // { name: "Directory Name", url: "https://example.com/your-listing", src: "https://example.com/badge.png" },
+const directoryBadgesRow1: DirectoryBadge[] = [
+  { name: "AI Directories", url: "https://www.aidirectori.es", src: "https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png", alt: "Listed on AI Directories", width: 140, height: 48 },
+  { name: "TopFreeAITools", url: "https://topfreeaitools.com/ai/resumetailorapp", src: "https://ff65dcf08ebd5eb1c022b44dd88016ac.cdn.bubble.io/f1724746116087x632750678197528400/badge%20white.png", alt: "TopFreeAITools Badge", width: 153, height: 36 },
+  { name: "Toolpilot", url: "https://www.toolpilot.ai", src: "/images/toolpilot-badge-b.png", alt: "Listed on Toolpilot.ai", width: 140, height: 48 },
+  { name: "Uno Directory", url: "https://uno.directory", src: "https://uno.directory/uno-directory.svg", alt: "Listed on Uno Directory", width: 140, height: 35 },
+  { name: "YoDirectory", url: "https://yo.directory", src: null, badgeText: "Yo.Directory" },
+  { name: "Startuups", url: "https://startuups.com", src: "https://startuups.com/images/badges/startuupscom.badge.svg", alt: "Featured on startuups", width: 150, height: 54 },
+  { name: "ShowMySites", url: "https://www.showmysites.com", src: null, badgeText: "ShowMySites" },
+  { name: "Fazier", url: "https://fazier.com/launches/www.resumetailorapp.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light", alt: "Fazier badge", width: 120, height: 48 },
+  { name: "NavFolders", url: "https://navfolders.com", src: "https://navfolders.com/badge/nav_light.svg", alt: "NavFolders", width: 200, height: 54 },
+  { name: "DailyPings", url: "https://dailypings.com/p/ai-resume-builder", src: "https://dailypings.com/badge.svg", alt: "Featured on DailyPings", width: 179, height: 32 },
 ];
+
+const directoryBadgesRow2: DirectoryBadge[] = [
+  { name: "Submit AI Tools", url: "https://submitaitools.org/resumetailorapp-com/", src: "https://submitaitools.org/static_submitaitools/images/submitaitools.png", alt: "ResumeTailorApp | submitaitools.org", width: 200, height: 60 },
+  { name: "DANG.ai", url: "https://dang.ai", src: "https://assets.dang.ai/badges/dang-verified-light.png", alt: "Verified on DANG!", width: 260, height: 94 },
+  { name: "Findly.tools", url: "https://findly.tools/resumetailorapp?utm_source=resumetailorapp", src: "https://findly.tools/badges/findly-tools-badge-light.svg", alt: "Featured on Findly.tools", width: 175, height: 55 },
+  { name: "FreeAI", url: "https://www.freeai.run", src: "https://www.freeai.run/badge/badge_light.svg", alt: "Featured on FreeAI", width: 200, height: 54 },
+  { name: "CodeMarket", url: "https://code.market?code.market=verified", src: "https://code.market/assets/manage-product/featured-logo-bright.svg", alt: "ai tools code.market", width: 200, height: 54 },
+  { name: "NavFolders", url: "https://navfolders.com", src: "https://navfolders.com/badge/nav_light.svg", alt: "NavFolders", width: 200, height: 54 },
+  { name: "FreeAI", url: "https://www.freeai.run", src: "https://www.freeai.run/badge/badge_light.svg", alt: "Featured on FreeAI", width: 200, height: 54 },
+  { name: "DaysLaunch", url: "https://dayslaunch.com", src: "https://dayslaunch.com/badages-awards.svg", alt: "Featured on Days Launch", width: 200, height: 54 },
+  { name: "Fazier", url: "https://fazier.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light", alt: "Fazier badge", width: 120, height: 48 },
+  { name: "DiscoverLaunches", url: "https://discoverlaunches.com/product/ai-resume-builder-ats-resume-tailor-cover-letter?ref=badge", src: "https://discoverlaunches.com/badge/ai-resume-builder-ats-resume-tailor-cover-letter.svg", alt: "Featured on DiscoverLaunches", width: 212, height: 48 },
+];
+
+function renderDirectoryBadge(badge: DirectoryBadge, index: number) {
+  return (
+    <a
+      key={index}
+      href={badge.url}
+      target="_blank"
+      rel="noopener"
+      className="inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-violet transition-colors whitespace-nowrap shrink-0"
+      aria-label={badge.alt || badge.name}
+    >
+      {badge.src ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={badge.src}
+          alt={badge.alt || badge.name}
+          loading="lazy"
+          className="badge-img object-contain"
+        />
+      ) : (
+        <span className="inline-flex items-center gap-1.5 h-12 text-base font-bold text-ink">
+          {badge.badgeText || badge.name}
+          <ExternalLink className="w-3.5 h-3.5 text-ink-soft" />
+        </span>
+      )}
+    </a>
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -87,6 +141,9 @@ export default async function AboutPage({
   const { locale } = await params;
   const content = getAboutContent("en");
   const tools = getToolCards("en");
+
+  const row1Items = directoryBadgesRow1.map((badge, i) => renderDirectoryBadge(badge, i));
+  const row2Items = directoryBadgesRow2.map((badge, i) => renderDirectoryBadge(badge, i));
 
   return (
     <>
@@ -249,41 +306,55 @@ export default async function AboutPage({
       </section>
 
       {/* Featured on */}
-      {FEATURED_ON.length > 0 && (
-        <section className="py-16 md:py-20 bg-lilac border-y border-line">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="font-heading text-2xl font-extrabold text-ink mb-8">
-              {content.featuredHeading}
-            </h2>
-            <div className="flex flex-wrap justify-center items-center gap-4">
-              {FEATURED_ON.map((badge) => (
-                <a
-                  key={badge.name}
-                  href={badge.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line bg-surface hover:border-violet transition-colors"
-                  aria-label={badge.name}
-                >
-                  {badge.src ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={badge.src}
-                      alt={badge.name}
-                      className="h-8 w-auto object-contain"
-                    />
-                  ) : (
-                    <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      {badge.name}
-                    </span>
-                  )}
-                </a>
-              ))}
+      <section className="py-16 md:py-20 bg-lilac border-y border-line overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4 text-center">
+          <h2 className="font-heading text-2xl font-extrabold text-ink mb-8">
+            {content.featuredHeading}
+          </h2>
+        </div>
+        <div className="space-y-4">
+          <div className="badge-marquee">
+            <div className="badge-marquee-inner">
+              {row1Items}
+              {row1Items}
             </div>
           </div>
-        </section>
-      )}
+          <div className="badge-marquee badge-marquee--reverse">
+            <div className="badge-marquee-inner">
+              {row2Items}
+              {row2Items}
+            </div>
+          </div>
+        </div>
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              .badge-marquee { overflow: hidden; }
+              .badge-img { height: 48px; width: auto; }
+              .badge-marquee-inner {
+                display: flex;
+                gap: 1rem;
+                width: max-content;
+                animation: badge-scroll-left 30s linear infinite;
+              }
+              .badge-marquee--reverse .badge-marquee-inner {
+                animation: badge-scroll-right 30s linear infinite;
+              }
+              .badge-marquee:hover .badge-marquee-inner {
+                animation-play-state: paused;
+              }
+              @keyframes badge-scroll-left {
+                from { transform: translateX(0); }
+                to { transform: translateX(-50%); }
+              }
+              @keyframes badge-scroll-right {
+                from { transform: translateX(-50%); }
+                to { transform: translateX(0); }
+              }
+            `,
+          }}
+        />
+      </section>
 
       {/* CTA */}
       <section className="py-16 md:py-20">
