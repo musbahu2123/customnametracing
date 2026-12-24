@@ -1,4 +1,4 @@
-// src/components/RichTextEditor.tsx
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -39,8 +39,7 @@ export default function RichTextEditor({
   return (
     <div className="rounded-card border-2 border-line bg-surface overflow-hidden">
       <Editor
-        tinymceScriptSrc="/tinymce/tinymce.min.js"
-        licenseKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
+        apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
         value={value}
         onEditorChange={onChange}
         init={{
@@ -102,8 +101,6 @@ export default function RichTextEditor({
           promotion: false,
           link_context_toolbar: true,
           image_advtab: true,
-          base_url: "/tinymce",
-          suffix: ".min",
         }}
       />
     </div>
