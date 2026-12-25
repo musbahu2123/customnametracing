@@ -40,6 +40,7 @@ export interface WorksheetConfig {
   locale?: string;
   titleSuffix?: string;
   sectionLabels?: SectionLabels;
+  sheetTitle?: string;
 }
 
 const PAPER = {
@@ -64,8 +65,6 @@ const FONT_SIZE_MM: Record<FontSize, number> = {
   large: 22,
 };
 
-// Font families used by the renderer. Kept here so baseline offsets can be
-// keyed per family.
 const FONT_FAMILY = {
   print: "'Edu VIC WA NT Beginner', cursive",
   printDotted: "'Edu Dots', cursive",
@@ -74,10 +73,8 @@ const FONT_FAMILY = {
   cursiveModern: "'Playwrite Modern', cursive",
 } as const;
 
-// Per-font baseline offset, as a fraction of the font size. The letters sit
-// on the bottom writing line (the baseline). Each font has different
-// ascender/descender metrics, so the baseline line is positioned per font.
-// These are starting values; adjust after visual check.
+// Per-font baseline offset as a fraction of the font size. Starting
+// estimates; replace with the values from scripts/measure-fonts.mjs.
 const BASELINE_OFFSET: Record<string, number> = {
   [FONT_FAMILY.print]: 0.22,
   [FONT_FAMILY.printDotted]: 0.22,
@@ -86,12 +83,11 @@ const BASELINE_OFFSET: Record<string, number> = {
   [FONT_FAMILY.cursiveModern]: 0.24,
 };
 
-// Number of times a letter or number is repeated to fill a row.
-// Overflow is clipped by CSS, so this just needs to be large enough
-// that the row always looks full at any screen width.
 const ROW_REPEAT = 30;
-
 const MIN_FONT_MM = 12;
+// Average glyph advance as a fraction of the font size. Used to estimate
+// how many copies / how large a font fits in a row.
+const AVG_GLYPH_EM = 0.62;
 
 function getBaseUrl(): string {
   const site =
@@ -101,9 +97,6 @@ function getBaseUrl(): string {
 
 function fontForInk(style: Style, ink: Ink): string {
   if (ink === "dotted") {
-    // Real dotted font only exists for print. For cursive/foundation we
-    // deliberately fall back to the solid font; the UI disables the
-    // dotted option for those styles (see TracingGenerator).
     if (style === "cursive") return FONT_FAMILY.cursive;
     if (style === "dnealian") return FONT_FAMILY.foundation;
     return FONT_FAMILY.printDotted;
@@ -195,18 +188,36 @@ function getSourceChars(config: WorksheetConfig): string[] {
   return Array.from(source);
 }
 
-// Conservative estimate of how many copies of a text fit on one row at a
-// given font size. Used to cap `repeat` to whole copies so a repetition is
-// never clipped mid-name. Assumes roughly 0.62em average glyph advance and
-// the 4mm left/right text inset.
-function fitCopiesInRow(text: string, fontMm: number, paperWidthMm: number): number {
-  const usable = paperWidthMm - 40; // page padding is 20mm each side
-  const textArea = usable - 8; // .text has left:4mm right:4mm
-  const perChar = fontMm * 0.62;
+function paperWidthMm(paper: "A4" | "Letter"): number {
+  return paper === "A4" ? 210 : 215.9;
+}
+
+// Largest font size (mm) at which `text` fits on one row of width
+// paperWidthMm, capped at `maxMm`, floored at MIN_FONT_MM.
+function computeRowFontMm(
+  text: string,
+  maxMm: number,
+  paper: "A4" | "Letter",
+): number {
+  const usable = paperWidthMm(paper) - 40; // sheet padding 20mm each side
+  const textArea = usable - 8; // .text left:4mm right:4mm
+  const chars = Math.max(1, text.length);
+  const fit = textArea / (chars * AVG_GLYPH_EM);
+  return Math.max(MIN_FONT_MM, Math.min(maxMm, fit));
+}
+
+// Whole copies of `text` that fit at `fontMm`; at least 1.
+function fitCopiesInRow(
+  text: string,
+  fontMm: number,
+  paper: "A4" | "Letter",
+): number {
+  const usable = paperWidthMm(paper) - 40;
+  const textArea = usable - 8;
+  const perChar = fontMm * AVG_GLYPH_EM;
   const oneCopy = Math.max(1, text.length) * perChar;
   if (oneCopy <= 0) return 1;
-  const fit = Math.floor(textArea / oneCopy);
-  return Math.max(1, fit);
+  return Math.max(1, Math.floor(textArea / oneCopy));
 }
 
 function getRowContent(
@@ -221,8 +232,7 @@ function getRowContent(
   ) {
     const text = config.text || " ";
     const requested = Math.max(1, config.repeat ?? 1);
-    const paperWidthMm = config.paper === "A4" ? 210 : 215.9;
-    const maxCopies = fitCopiesInRow(text, fontMm, paperWidthMm);
+    const maxCopies = fitCopiesInRow(text, fontMm, config.paper);
     const repeat = Math.min(requested, maxCopies);
     const display = repeat > 1 ? Array(repeat).fill(text).join(" ") : text;
     return { display, label: text };
@@ -242,10 +252,12 @@ function renderRow(
   lineStyle: LineStyle,
   isBlank: boolean,
   showGuides: boolean,
+  rowFontMm: number,
 ): string {
   const c = guidelineColors(lineStyle);
   const escapedDisplay = escapeHtml(displayText);
   const escapedLabel = escapeHtml(labelText);
+  const baseline = baselineFor(style, ink);
 
   let textBlock: string;
   if (isBlank) {
@@ -264,7 +276,7 @@ function renderRow(
     : "";
 
   return `
-    <div class="row" aria-label="${escapedLabel}">
+    <div class="row" aria-label="${escapedLabel}" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
       ${guides}
       ${textBlock}
     </div>
@@ -277,9 +289,11 @@ function renderCell(
   ink: Ink,
   lineStyle: LineStyle,
   showGuides: boolean,
+  rowFontMm: number,
 ): string {
   const c = guidelineColors(lineStyle);
   const escaped = escapeHtml(char);
+  const baseline = baselineFor(style, ink);
   const guides = showGuides
     ? `
       <div class="line line-top" style="border-color:${c.top};"></div>
@@ -287,7 +301,7 @@ function renderCell(
       <div class="line line-bottom" style="border-color:${c.bottom};"></div>`
     : "";
   return `
-    <div class="cell">
+    <div class="cell" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
       ${guides}
       <div class="text" contenteditable="true" spellcheck="false" style="${inkCss(style, ink)}">${escaped}</div>
       <div class="start-dot"></div>
@@ -295,7 +309,12 @@ function renderCell(
   `.trim();
 }
 
-function renderBlankCell(lineStyle: LineStyle, showGuides: boolean): string {
+function renderBlankCell(
+  lineStyle: LineStyle,
+  showGuides: boolean,
+  rowFontMm: number,
+  baseline: number,
+): string {
   const c = guidelineColors(lineStyle);
   const guides = showGuides
     ? `
@@ -304,7 +323,7 @@ function renderBlankCell(lineStyle: LineStyle, showGuides: boolean): string {
       <div class="line line-bottom" style="border-color:${c.bottom};"></div>`
     : "";
   return `
-    <div class="cell">
+    <div class="cell" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
       ${guides}
       <div class="start-dot"></div>
     </div>
@@ -333,15 +352,11 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
   const chars = isChars ? getSourceChars(config) : [];
   const sectionLabels = config.sectionLabels ?? defaultSectionLabels();
 
-  // Font size is decoupled from page count: use the preferred size with a
-  // 12mm floor, and paginate when there are more rows than fit on one page.
   const preferredMm = FONT_SIZE_MM[config.fontSize ?? "medium"];
   const effectiveMm = Math.max(MIN_FONT_MM, preferredMm);
   const fontSize = `${effectiveMm}mm`;
 
   const paperHeightMm = config.paper === "A4" ? 297 : 279.4;
-  // Page padding is 16mm top + 16mm bottom = 32mm. Reserve 45mm for
-  // header, title, and section labels.
   const availableForRows = paperHeightMm - 32 - 45;
   const rowUnit = ruling.row + 0.45;
   const rowsPerPage = Math.max(
@@ -349,26 +364,17 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
     Math.floor(availableForRows / (rowUnit * effectiveMm)),
   );
 
-  // Cell count that is actually rendered.
-  // Grid mode: every requested char exactly once, padded with blanks in
-  // the last row so the grid stays rectangular. Rows above that are not
-  // forced, so letters are never repeated just to fill the grid.
-  // Row mode: `rows` (clamped 1..40) is the target row count.
   let total: number;
-  let gridCellCount = 0;
   if (isGrid) {
-    gridCellCount = chars.length;
-    total = Math.max(1, Math.ceil(gridCellCount / columns));
+    total = Math.max(1, Math.ceil(chars.length / columns));
   } else {
     const requested = Math.max(1, Math.min(config.rows, 40));
-    total = isChars && chars.length > 1
-      ? Math.max(requested, Math.ceil(chars.length / columns))
-      : requested;
+    total =
+      isChars && chars.length > 1
+        ? Math.max(requested, Math.ceil(chars.length / columns))
+        : requested;
   }
 
-  // Section allocation. Look/Trace/Write must each be meaningful when
-  // there is room. Order of precedence when total is small:
-  // reference -> trace -> write.
   let referenceRows = Math.max(0, Math.min(config.referenceRows, total));
   let blankRows = Math.max(0, Math.min(config.blankRows, total - referenceRows));
   let inkRows = total - referenceRows - blankRows;
@@ -377,7 +383,6 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
     if (referenceRows < 1) referenceRows = 1;
     if (inkRows < 1) {
       const need = 1 - inkRows;
-      // Borrow from blankRows first, then from referenceRows.
       const fromBlank = Math.min(need, blankRows);
       blankRows -= fromBlank;
       inkRows += fromBlank;
@@ -394,25 +399,22 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
       blankRows += fromInk;
     }
   }
-  // Recompute in case adjustments above changed totals (they should not).
   inkRows = total - referenceRows - blankRows;
 
   const items: { section: "look" | "trace" | "write"; html: string }[] = [];
   if (isGrid) {
-    // Build the exact grid cells: every char once, then blanks to fill the
-    // last row so the grid is rectangular.
     const cells: { char: string | null }[] = chars.map((c) => ({ char: c }));
     const remainder = cells.length % columns;
     if (remainder !== 0) {
       for (let i = 0; i < columns - remainder; i++) cells.push({ char: null });
     }
-    // Split cells into rows, then assign rows to sections using the same
-    // reference/ink/blank counts (recomputed to row counts for the grid).
     const gridRows = Math.ceil(cells.length / columns);
     const lookRowCount = Math.min(referenceRows, gridRows);
     const traceRowCount = Math.min(inkRows, gridRows - lookRowCount);
-    const writeRowCount = Math.min(blankRows, gridRows - lookRowCount - traceRowCount);
-    // Any leftover grid rows go to trace (so nothing is dropped).
+    const writeRowCount = Math.min(
+      blankRows,
+      gridRows - lookRowCount - traceRowCount,
+    );
     const extra = gridRows - lookRowCount - traceRowCount - writeRowCount;
 
     let rowCursor = 0;
@@ -420,41 +422,58 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
       section: "look" | "trace" | "write",
       rowCells: { char: string | null }[],
       inkForSection: Ink,
+      forceBlank: boolean,
     ) => {
+      const rowFont = effectiveMm; // single char per cell, always fits
       const html = rowCells
-        .map((cell) =>
-          cell.char === null
-            ? renderBlankCell(config.lineStyle, showGuides)
-            : renderCell(
-                cell.char,
-                config.style,
-                inkForSection,
-                config.lineStyle,
-                showGuides,
-              ),
-        )
+        .map((cell) => {
+          if (forceBlank || cell.char === null) {
+            return renderBlankCell(
+              config.lineStyle,
+              showGuides,
+              rowFont,
+              baselineFor(config.style, inkForSection),
+            );
+          }
+          return renderCell(
+            cell.char,
+            config.style,
+            inkForSection,
+            config.lineStyle,
+            showGuides,
+            rowFont,
+          );
+        })
         .join("");
       items.push({ section, html });
     };
 
     for (let r = 0; r < lookRowCount; r++) {
       const rowCells = cells.slice(r * columns, (r + 1) * columns);
-      pushRow("look", rowCells, "solid");
+      pushRow("look", rowCells, "solid", false);
       rowCursor++;
     }
     for (let r = 0; r < traceRowCount + extra; r++) {
-      const rowCells = cells.slice(rowCursor * columns, (rowCursor + 1) * columns);
-      pushRow("trace", rowCells, config.ink);
+      const rowCells = cells.slice(
+        rowCursor * columns,
+        (rowCursor + 1) * columns,
+      );
+      pushRow("trace", rowCells, config.ink, false);
       rowCursor++;
     }
     for (let r = 0; r < writeRowCount; r++) {
-      const rowCells = cells.slice(rowCursor * columns, (rowCursor + 1) * columns);
-      pushRow("write", rowCells, config.ink);
+      const rowCells = cells.slice(
+        rowCursor * columns,
+        (rowCursor + 1) * columns,
+      );
+      // Write rows are independent practice: always blank cells.
+      pushRow("write", rowCells, config.ink, true);
       rowCursor++;
     }
   } else {
     for (let i = 0; i < referenceRows; i++) {
       const c = getRowContent(config, i, effectiveMm);
+      const rowFont = computeRowFontMm(c.display, effectiveMm, config.paper);
       items.push({
         section: "look",
         html: renderRow(
@@ -465,11 +484,13 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
           config.lineStyle,
           false,
           showGuides,
+          rowFont,
         ),
       });
     }
     for (let i = 0; i < inkRows; i++) {
       const c = getRowContent(config, referenceRows + i, effectiveMm);
+      const rowFont = computeRowFontMm(c.display, effectiveMm, config.paper);
       items.push({
         section: "trace",
         html: renderRow(
@@ -480,11 +501,13 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
           config.lineStyle,
           false,
           showGuides,
+          rowFont,
         ),
       });
     }
     for (let i = 0; i < blankRows; i++) {
       const c = getRowContent(config, referenceRows + inkRows + i, effectiveMm);
+      const rowFont = computeRowFontMm(c.display, effectiveMm, config.paper);
       items.push({
         section: "write",
         html: renderRow(
@@ -495,6 +518,7 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
           config.lineStyle,
           true,
           showGuides,
+          rowFont,
         ),
       });
     }
@@ -537,8 +561,11 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
         ? "0-9"
         : "Name");
 
-  // Baseline offset is keyed by the font actually used for the body text.
-  const bodyBaseline = baselineFor(config.style, config.ink);
+  // Visible sheet heading. For name/words/sight-words prefer the generic
+  // localized heading so the child's name is not repeated above the rows.
+  // Letters/numbers keep "A-Z"/"0-9". Falls back to titleText if no
+  // sheetTitle was provided (backward compatible).
+  const visibleSheetTitle = config.sheetTitle ?? titleText;
 
   return `<!DOCTYPE html>
 <html lang="${config.locale ?? "en"}">
@@ -723,9 +750,9 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
   ${pages
     .map(
       (pageHtml, idx) => `
-  <div class="sheet${idx === 0 ? " is-active" : ""}" data-page-index="${idx}" style="--ws-font:${fontSize};--ws-top:${ruling.top};--ws-mid:${ruling.mid};--ws-row:${ruling.row};--ws-baseline:${bodyBaseline};--ws-cols:${columns};">
+  <div class="sheet${idx === 0 ? " is-active" : ""}" data-page-index="${idx}" style="--ws-font:${fontSize};--ws-top:${ruling.top};--ws-mid:${ruling.mid};--ws-row:${ruling.row};--ws-cols:${columns};">
     <div class="sheet-header">
-      <div class="sheet-title">${escapeHtml(titleText)}</div>
+      <div class="sheet-title">${escapeHtml(visibleSheetTitle)}</div>
     </div>
     ${pageHtml}
     ${watermarkHtml}

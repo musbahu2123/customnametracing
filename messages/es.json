@@ -124,10 +124,13 @@
     "zoomIn": "Acercar",
     "zoomOut": "Alejar"
   },
-  "worksheet": {
+ "worksheet": {
     "titleSuffix": "Hoja de Caligrafía de Nombre",
     "sectionLook": "Mirar",
     "sectionTrace": "Trazar",
-    "sectionWrite": "Escribir"
+    "sectionWrite": "Escribir",
+    "sheetTitleName": "Caligrafía de Nombre",
+    "sheetTitleWord": "Caligrafía de Palabras",
+    "sheetTitleSightWords": "Caligrafía de Palabras Frecuentes"
   }
 }

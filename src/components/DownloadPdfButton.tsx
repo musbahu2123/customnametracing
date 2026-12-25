@@ -13,6 +13,26 @@ interface DownloadPdfButtonProps {
 
 type State = "idle" | "loading" | "error" | "rate-limited";
 
+function filenameFor(config: WorksheetConfig): string {
+  const safe = config.text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  switch (config.mode) {
+    case "name":
+      return safe ? `name-tracing-${safe}.pdf` : "name-tracing.pdf";
+    case "letters":
+      return "letter-tracing.pdf";
+    case "numbers":
+      return "number-tracing.pdf";
+    case "words":
+      return safe ? `word-tracing-${safe}.pdf` : "word-tracing.pdf";
+    case "sight-words":
+      return safe ? `sight-words-tracing-${safe}.pdf` : "sight-words-tracing.pdf";
+  }
+}
+
 export default function DownloadPdfButton({
   config,
   label,
@@ -41,7 +61,7 @@ export default function DownloadPdfButton({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "worksheet.pdf";
+      a.download = filenameFor(config);
       document.body.appendChild(a);
       a.click();
       a.remove();

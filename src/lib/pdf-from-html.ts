@@ -9,6 +9,14 @@ export interface PdfResult {
   pageCount: number;
 }
 
+const REQUIRED_FONTS = [
+  "Edu Dots",
+  "Edu VIC WA NT Beginner",
+  "Edu NSW ACT Foundation",
+  "Playwrite Modern",
+  "Playwrite Trad",
+] as const;
+
 export async function generatePdfFromHtml(
   html: string,
   format: "A4" | "Letter" = "A4",
@@ -44,10 +52,9 @@ export async function generatePdfFromHtml(
 
     const page = await browser.newPage();
 
-    // Request interception. Purpose:
-    // - allow data: URIs and our own fonts so @font-face works
-    // - block external images, scripts, analytics, and everything else
-    //   that could stall networkidle and push render past the 30s limit
+    // Request interception: allow data:/blob: URIs (embedded fonts) and
+    // fonts from our own site (fallback if embedding did not happen).
+    // Block external images, scripts, analytics, everything else.
     await page.setRequestInterception(true);
     page.on("request", (req) => {
       const url = req.url();
@@ -62,8 +69,6 @@ export async function generatePdfFromHtml(
         return req.continue();
       }
 
-      // Allow fonts from our own site only. The worksheet HTML uses
-      // <base href="<SITE_URL>/"> so relative font URLs resolve here.
       if (resourceType === "font" && url.startsWith(siteUrl)) {
         return req.continue();
       }
@@ -80,33 +85,47 @@ export async function generatePdfFromHtml(
       timeout: 60000,
     });
 
-    const marginMatch = html.match(
-      /@page\s*\{[^}]*margin:\s*(\d+(?:\.\d+)?)mm\s+(\d+(?:\.\d+)?)mm/i,
-    );
-    const marginY = marginMatch ? parseFloat(marginMatch[1]) : 16;
-    const marginX = marginMatch ? parseFloat(marginMatch[2]) : 20;
+    // Wait for fonts to finish loading before rendering the PDF.
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
 
+    // Report any required font that did not load (warning only; PDF still
+    // renders with fallback glyphs for the missing font).
+    const missing = await page.evaluate(
+      (fonts: readonly string[]) => {
+        const missing: string[] = [];
+        for (const f of fonts) {
+          if (!document.fonts.check(`1em '${f}'`)) {
+            missing.push(f);
+          }
+        }
+        return missing;
+      },
+      REQUIRED_FONTS,
+    );
+    if (missing.length > 0) {
+      console.warn(
+        "[pdf-from-html] fonts not loaded:",
+        missing.join(", "),
+        "(PDF will use fallback for those glyphs)",
+      );
+    }
+
+    // Zero PDF margins + preferCSSPageSize: the sheet's own
+    // padding: 16mm 20mm provides the content inset, and @page size
+    // (A4 or Letter) comes from the HTML. No double margin.
     const pdfBuffer = await page.pdf({
       format,
       printBackground: true,
-      margin: {
-        top: `${marginY}mm`,
-        bottom: `${marginY}mm`,
-        left: `${marginX}mm`,
-        right: `${marginX}mm`,
-      },
+      preferCSSPageSize: true,
     });
 
-    const pageCount = await page.evaluate(
-      (marginY, pageHeightMm) => {
-        const mmToPx = 3.78;
-        const contentHeightPx = (pageHeightMm - marginY * 2) * mmToPx;
-        const bodyHeight = document.body.getBoundingClientRect().height;
-        return Math.max(1, Math.ceil(bodyHeight / contentHeightPx));
-      },
-      marginY,
-      format === "Letter" ? 279.4 : 297,
-    );
+    // Accurate page count: one .sheet element per printed page.
+    const pageCount = await page.evaluate(() => {
+      const sheets = document.querySelectorAll(".sheet");
+      return Math.max(1, sheets.length);
+    });
 
     return {
       buffer: Buffer.from(pdfBuffer),

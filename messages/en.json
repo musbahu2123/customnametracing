@@ -124,10 +124,13 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out"
   },
-  "worksheet": {
+   "worksheet": {
     "titleSuffix": "Name Tracing Worksheet",
     "sectionLook": "Look",
     "sectionTrace": "Trace",
-    "sectionWrite": "Write"
+    "sectionWrite": "Write",
+    "sheetTitleName": "Name Tracing",
+    "sheetTitleWord": "Word Tracing",
+    "sheetTitleSightWords": "Sight Words Tracing"
   }
 }

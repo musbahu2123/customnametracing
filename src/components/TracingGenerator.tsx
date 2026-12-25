@@ -121,6 +121,15 @@ export default function TracingGenerator({
     window.history.replaceState({}, "", nextUrl);
   }, [name]);
 
+  const sheetTitleKey: string | undefined =
+    mode === "name"
+      ? tw("sheetTitleName")
+      : mode === "words"
+        ? tw("sheetTitleWord")
+        : mode === "sight-words"
+          ? tw("sheetTitleSightWords")
+          : undefined;
+
   const config: WorksheetConfig = useMemo(
     () => ({
       text: name.trim(),
@@ -145,6 +154,7 @@ export default function TracingGenerator({
         trace: tw("sectionTrace"),
         write: tw("sectionWrite"),
       },
+      sheetTitle: sheetTitleKey,
     }),
     [
       name,
@@ -164,6 +174,7 @@ export default function TracingGenerator({
       letterCase,
       locale,
       tw,
+      sheetTitleKey,
     ],
   );
 

@@ -128,6 +128,9 @@
     "titleSuffix": "Namensschreib-Arbeitsblatt",
     "sectionLook": "Ansehen",
     "sectionTrace": "Nachspuren",
-    "sectionWrite": "Schreiben"
+    "sectionWrite": "Schreiben",
+    "sheetTitleName": "Namensschreiben",
+    "sheetTitleWord": "Wortschreiben",
+    "sheetTitleSightWords": "Sichtwort-Schreiben"
   }
 }

@@ -1,16 +1,16 @@
-// src/app/api/pdf/route.ts
+﻿// src/app/api/pdf/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
   renderWorksheetHtml,
   type WorksheetConfig,
 } from "@/lib/renderWorksheet";
+import { embedFonts } from "@/lib/embed-fonts";
 import { generatePdfFromHtml } from "@/lib/pdf-from-html";
 
 // Soft in-memory rate limit. Not a security boundary: each Vercel lambda
 // has its own map and the map resets on cold start. Same pattern as
-// /api/events and /api/email/subscribe. Stops one client from hammering
-// a Chromium-launching endpoint.
+// /api/events and /api/email/subscribe.
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 10;
@@ -58,7 +58,28 @@ const configSchema = z.object({
   locale: z.string().max(10).optional(),
   titleSuffix: z.string().max(120).optional(),
   sectionLabels: sectionLabelsSchema.optional(),
+  sheetTitle: z.string().max(80).optional(),
 });
+
+function filenameFor(config: WorksheetConfig): string {
+  const safe = config.text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  switch (config.mode) {
+    case "name":
+      return safe ? `name-tracing-${safe}.pdf` : "name-tracing.pdf";
+    case "letters":
+      return "letter-tracing.pdf";
+    case "numbers":
+      return "number-tracing.pdf";
+    case "words":
+      return safe ? `word-tracing-${safe}.pdf` : "word-tracing.pdf";
+    case "sight-words":
+      return safe ? `sight-words-tracing-${safe}.pdf` : "sight-words-tracing.pdf";
+  }
+}
 
 export async function POST(request: NextRequest) {
   const ip =
@@ -83,22 +104,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (!process.env.NEXT_PUBLIC_SITE_URL) {
-      console.warn(
-        "[api/pdf] NEXT_PUBLIC_SITE_URL is not set; worksheet fonts may fall back in the PDF.",
-      );
-    }
-
     const config = parsed.data as WorksheetConfig;
-    const html = renderWorksheetHtml(config);
+    const html = embedFonts(renderWorksheetHtml(config));
     const { buffer, pageCount } = await generatePdfFromHtml(html, config.paper);
 
     const headers = new Headers();
     headers.set("Content-Type", "application/pdf");
-    headers.set("Content-Disposition", 'attachment; filename="worksheet.pdf"');
+    headers.set(
+      "Content-Disposition",
+      `attachment; filename="${filenameFor(config)}"`,
+    );
     headers.set("X-Worksheet-Pages", String(pageCount));
 
-    return new NextResponse(buffer, { status: 200, headers });
+    const bytes = new Uint8Array(buffer);
+    return new NextResponse(bytes, { status: 200, headers });
   } catch (error) {
     console.error("[api/pdf] error:", error);
     return NextResponse.json(
