@@ -73,20 +73,43 @@ const FONT_FAMILY = {
   cursiveModern: "'Playwrite Modern', cursive",
 } as const;
 
-// Per-font baseline offset as a fraction of the font size. Starting
-// estimates; replace with the values from scripts/measure-fonts.mjs.
-const BASELINE_OFFSET: Record<string, number> = {
-  [FONT_FAMILY.print]: 0.22,
-  [FONT_FAMILY.printDotted]: 0.22,
-  [FONT_FAMILY.foundation]: 0.2,
-  [FONT_FAMILY.cursive]: 0.24,
-  [FONT_FAMILY.cursiveModern]: 0.24,
+// Per-font metrics measured at 100px with scripts/measure-fonts.mjs.
+// baseline = (1 - fontBoundingBoxAscent/100 + fontBoundingBoxDescent/100) / 2
+//   — where the CSS baseline sits above the .text box bottom with
+//     bottom:0 and line-height:1. This is where the bottom writing line
+//     must be so it sits on the glyph baseline.
+// ascender  = ink ascender height above baseline (top line = baseline + ascender)
+// xHeight   = ink x-height above baseline (mid line = baseline + xHeight)
+// Playwrite Modern is not used by fontForInk and is intentionally not
+// in the calibration table.
+interface FontMetrics {
+  baseline: number;
+  ascender: number;
+  xHeight: number;
+}
+
+const FONT_METRICS: Record<string, FontMetrics> = {
+  [FONT_FAMILY.print]: { baseline: 0.11, ascender: 0.78, xHeight: 0.42 },
+  [FONT_FAMILY.printDotted]: { baseline: 0.08, ascender: 0.94, xHeight: 0.51 },
+  [FONT_FAMILY.foundation]: { baseline: 0.11, ascender: 0.78, xHeight: 0.42 },
+  [FONT_FAMILY.cursive]: { baseline: 0.035, ascender: 1.02, xHeight: 0.52 },
 };
+
+// Headroom above the ascender line, as a fraction of the font size,
+// per line style. Wide adds blank space (taller row, guides unchanged);
+// narrow tightens; standard and colour styles share the standard value.
+const ROW_HEADROOM: Record<LineStyle, number> = {
+  standard: 0.08,
+  "blue-red-blue": 0.08,
+  "sky-grass-worm": 0.08,
+  "wide-ruled": 0.3,
+  "narrow-ruled": 0.03,
+};
+
+const ROW_MARGIN = 0.45;
 
 const ROW_REPEAT = 30;
 const MIN_FONT_MM = 12;
-// Average glyph advance as a fraction of the font size. Used to estimate
-// how many copies / how large a font fits in a row.
 const AVG_GLYPH_EM = 0.62;
 
 function getBaseUrl(): string {
@@ -106,6 +129,11 @@ function fontForInk(style: Style, ink: Ink): string {
   return FONT_FAMILY.print;
 }
 
+function metricsFor(style: Style, ink: Ink): FontMetrics {
+  const font = fontForInk(style, ink);
+  return FONT_METRICS[font] ?? FONT_METRICS[FONT_FAMILY.print];
+}
+
 function inkCss(style: Style, ink: Ink): string {
   const font = fontForInk(style, ink);
   const spacing = style === "cursive" ? "0" : "0.1em";
@@ -123,11 +151,6 @@ function inkCss(style: Style, ink: Ink): string {
   }
 }
 
-function baselineFor(style: Style, ink: Ink): number {
-  const font = fontForInk(style, ink);
-  return BASELINE_OFFSET[font] ?? 0.22;
-}
-
 function guidelineColors(lineStyle: LineStyle): {
   top: string;
   mid: string;
@@ -143,17 +166,24 @@ function guidelineColors(lineStyle: LineStyle): {
   }
 }
 
-function rulingFor(
+// Per-row ruling values (all fractions of the row's font size):
+//   ws-baseline -> bottom line at the glyph baseline
+//   ws-mid      -> mid line at x-height above baseline (CSS adds baseline)
+//   ws-top      -> top line at ascender above baseline (CSS adds baseline)
+//   ws-row      -> row height: baseline + ascender + headroom
+function rulingForFont(
   lineStyle: LineStyle,
-): { top: number; mid: number; row: number } {
-  switch (lineStyle) {
-    case "wide-ruled":
-      return { top: 0.85, mid: 0.6, row: 1.05 };
-    case "narrow-ruled":
-      return { top: 0.62, mid: 0.42, row: 0.78 };
-    default:
-      return { top: 0.72, mid: 0.5, row: 0.9 };
-  }
+  style: Style,
+  ink: Ink,
+): { top: number; mid: number; row: number; baseline: number } {
+  const m = metricsFor(style, ink);
+  const headroom = ROW_HEADROOM[lineStyle] ?? 0.08;
+  return {
+    top: m.ascender,
+    mid: m.xHeight,
+    row: m.baseline + m.ascender + headroom,
+    baseline: m.baseline,
+  };
 }
 
 function escapeHtml(s: string): string {
@@ -192,21 +222,18 @@ function paperWidthMm(paper: "A4" | "Letter"): number {
   return paper === "A4" ? 210 : 215.9;
 }
 
-// Largest font size (mm) at which `text` fits on one row of width
-// paperWidthMm, capped at `maxMm`, floored at MIN_FONT_MM.
 function computeRowFontMm(
   text: string,
   maxMm: number,
   paper: "A4" | "Letter",
 ): number {
-  const usable = paperWidthMm(paper) - 40; // sheet padding 20mm each side
-  const textArea = usable - 8; // .text left:4mm right:4mm
+  const usable = paperWidthMm(paper) - 40;
+  const textArea = usable - 8;
   const chars = Math.max(1, text.length);
   const fit = textArea / (chars * AVG_GLYPH_EM);
   return Math.max(MIN_FONT_MM, Math.min(maxMm, fit));
 }
 
-// Whole copies of `text` that fit at `fontMm`; at least 1.
 function fitCopiesInRow(
   text: string,
   fontMm: number,
@@ -244,6 +271,16 @@ function getRowContent(
   return { display, label: char };
 }
 
+function rowStyleAttr(
+  lineStyle: LineStyle,
+  style: Style,
+  ink: Ink,
+  fontMm: number,
+): string {
+  const r = rulingForFont(lineStyle, style, ink);
+  return `--ws-font:${fontMm}mm;--ws-baseline:${r.baseline};--ws-mid:${r.mid};--ws-top:${r.top};--ws-row:${r.row};`;
+}
+
 function renderRow(
   displayText: string,
   labelText: string,
@@ -257,7 +294,6 @@ function renderRow(
   const c = guidelineColors(lineStyle);
   const escapedDisplay = escapeHtml(displayText);
   const escapedLabel = escapeHtml(labelText);
-  const baseline = baselineFor(style, ink);
 
   let textBlock: string;
   if (isBlank) {
@@ -276,7 +312,7 @@ function renderRow(
     : "";
 
   return `
-    <div class="row" aria-label="${escapedLabel}" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
+    <div class="row" aria-label="${escapedLabel}" style="${rowStyleAttr(lineStyle, style, ink, rowFontMm)}">
       ${guides}
       ${textBlock}
     </div>
@@ -293,7 +329,6 @@ function renderCell(
 ): string {
   const c = guidelineColors(lineStyle);
   const escaped = escapeHtml(char);
-  const baseline = baselineFor(style, ink);
   const guides = showGuides
     ? `
       <div class="line line-top" style="border-color:${c.top};"></div>
@@ -301,7 +336,7 @@ function renderCell(
       <div class="line line-bottom" style="border-color:${c.bottom};"></div>`
     : "";
   return `
-    <div class="cell" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
+    <div class="cell" style="${rowStyleAttr(lineStyle, style, ink, rowFontMm)}">
       ${guides}
       <div class="text" contenteditable="true" spellcheck="false" style="${inkCss(style, ink)}">${escaped}</div>
       <div class="start-dot"></div>
@@ -310,10 +345,11 @@ function renderCell(
 }
 
 function renderBlankCell(
+  style: Style,
+  ink: Ink,
   lineStyle: LineStyle,
   showGuides: boolean,
   rowFontMm: number,
-  baseline: number,
 ): string {
   const c = guidelineColors(lineStyle);
   const guides = showGuides
@@ -323,7 +359,7 @@ function renderBlankCell(
       <div class="line line-bottom" style="border-color:${c.bottom};"></div>`
     : "";
   return `
-    <div class="cell" style="--ws-font:${rowFontMm}mm;--ws-baseline:${baseline};">
+    <div class="cell" style="${rowStyleAttr(lineStyle, style, ink, rowFontMm)}">
       ${guides}
       <div class="start-dot"></div>
     </div>
@@ -344,7 +380,6 @@ function sectionLabelFor(
 export function renderWorksheetHtml(config: WorksheetConfig): string {
   const paper = PAPER[config.paper];
   const showGuides = config.showGuides !== false;
-  const ruling = rulingFor(config.lineStyle);
   const columns = Math.max(1, Math.min(config.columns ?? 1, 6));
   const isGrid =
     (config.mode === "letters" || config.mode === "numbers") && columns > 1;
@@ -356,9 +391,13 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
   const effectiveMm = Math.max(MIN_FONT_MM, preferredMm);
   const fontSize = `${effectiveMm}mm`;
 
+  // Pagination: use the taller of the solid (Look) and ink (Trace) row
+  // heights so nothing overflows the sheet.
+  const solidRow = rulingForFont(config.lineStyle, config.style, "solid");
+  const inkRow = rulingForFont(config.lineStyle, config.style, config.ink);
+  const rowUnit = Math.max(solidRow.row, inkRow.row) + ROW_MARGIN;
   const paperHeightMm = config.paper === "A4" ? 297 : 279.4;
   const availableForRows = paperHeightMm - 32 - 45;
-  const rowUnit = ruling.row + 0.45;
   const rowsPerPage = Math.max(
     1,
     Math.floor(availableForRows / (rowUnit * effectiveMm)),
@@ -424,15 +463,16 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
       inkForSection: Ink,
       forceBlank: boolean,
     ) => {
-      const rowFont = effectiveMm; // single char per cell, always fits
+      const rowFont = effectiveMm;
       const html = rowCells
         .map((cell) => {
           if (forceBlank || cell.char === null) {
             return renderBlankCell(
+              config.style,
+              inkForSection,
               config.lineStyle,
               showGuides,
               rowFont,
-              baselineFor(config.style, inkForSection),
             );
           }
           return renderCell(
@@ -466,7 +506,6 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
         rowCursor * columns,
         (rowCursor + 1) * columns,
       );
-      // Write rows are independent practice: always blank cells.
       pushRow("write", rowCells, config.ink, true);
       rowCursor++;
     }
@@ -561,10 +600,6 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
         ? "0-9"
         : "Name");
 
-  // Visible sheet heading. For name/words/sight-words prefer the generic
-  // localized heading so the child's name is not repeated above the rows.
-  // Letters/numbers keep "A-Z"/"0-9". Falls back to titleText if no
-  // sheetTitle was provided (backward compatible).
   const visibleSheetTitle = config.sheetTitle ?? titleText;
 
   return `<!DOCTYPE html>
@@ -750,7 +785,7 @@ export function renderWorksheetHtml(config: WorksheetConfig): string {
   ${pages
     .map(
       (pageHtml, idx) => `
-  <div class="sheet${idx === 0 ? " is-active" : ""}" data-page-index="${idx}" style="--ws-font:${fontSize};--ws-top:${ruling.top};--ws-mid:${ruling.mid};--ws-row:${ruling.row};--ws-cols:${columns};">
+  <div class="sheet${idx === 0 ? " is-active" : ""}" data-page-index="${idx}" style="--ws-font:${fontSize};--ws-cols:${columns};">
     <div class="sheet-header">
       <div class="sheet-title">${escapeHtml(visibleSheetTitle)}</div>
     </div>

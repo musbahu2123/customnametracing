@@ -1,8 +1,8 @@
 // scripts/measure-fonts.mjs
-// One-off. Measures real per-font glyph metrics. Writes a temp HTML next to
-// this script, loads it via file:// (so the document has a real origin and
-// data: @font-face fonts actually load), renders each font once, waits for
-// document.fonts.ready, then measures with canvas.
+// One-off. Measures per-font CSS line metrics (fontBoundingBox*) and glyph
+// ink bounds (actualBoundingBox*) at 100px. Loads via file:// so data: fonts
+// actually load; renders each family once so document.fonts.check is true.
+// Run: node scripts/measure-fonts.mjs
 import puppeteer from "puppeteer-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -12,7 +12,6 @@ const FONTS = [
   { family: "Edu Dots", file: "edu-dots.woff2" },
   { family: "Edu VIC WA NT Beginner", file: "edu-vic-wa-nt-beginner.woff2" },
   { family: "Edu NSW ACT Foundation", file: "edu-nsw-act-foundation.woff2" },
-  { family: "Playwrite Modern", file: "playwrite-modern.woff2" },
   { family: "Playwrite Trad", file: "playwrite-trad.woff2" },
 ];
 const GROUPS = { ascender: "bdhkl", xheight: "acemnos", descender: "gjpqy", caps: "ABHE" };
@@ -56,12 +55,16 @@ const result = await page.evaluate((fonts, groups) => {
   const ctx = canvas.getContext("2d");
   const out = {};
   for (const { family } of fonts) {
-    // Force the family into the font set by setting ctx.font; then check.
     ctx.font = `100px '${family}'`;
     const loaded = document.fonts.check(`100px '${family}'`);
-    const m = ctx.measureText("H");
-    const ascent = m.actualBoundingBoxAscent ?? 0;
-    const descent = m.actualBoundingBoxDescent ?? 0;
+    // CSS line metrics (font box) — used to place the CSS baseline.
+    const fontBox = ctx.measureText("Hg");
+    const fbbA = fontBox.fontBoundingBoxAscent ?? 0;
+    const fbbD = fontBox.fontBoundingBoxDescent ?? 0;
+    // Ink bounds.
+    const mH = ctx.measureText("H");
+    const ascent = mH.actualBoundingBoxAscent ?? 0;
+    const descent = mH.actualBoundingBoxDescent ?? 0;
     const per = {};
     for (const [group, letters] of Object.entries(groups)) {
       per[group] = {};
@@ -74,7 +77,14 @@ const result = await page.evaluate((fonts, groups) => {
         };
       }
     }
-    out[family] = { loaded, ascent: +ascent.toFixed(1), descent: +descent.toFixed(1), per };
+    out[family] = {
+      loaded,
+      fontBoundingBoxAscent: +fbbA.toFixed(1),
+      fontBoundingBoxDescent: +fbbD.toFixed(1),
+      ascent: +ascent.toFixed(1),
+      descent: +descent.toFixed(1),
+      per,
+    };
   }
   return out;
 }, FONTS, GROUPS);
