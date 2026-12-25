@@ -1,7 +1,8 @@
 // src/app/api/email/subscribe/route.ts
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { generateWelcomeEmail, sendEmail } from "@/lib/email";
+import dbConnect from "@/lib/dbConnect";
+import Subscriber from "@/models/Subscriber";
 
 const emailSchema = z.object({
   email: z.string().trim().max(254),
@@ -52,8 +53,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { subject, html } = generateWelcomeEmail();
-  await sendEmail({ to: email, subject, html });
+  try {
+    await dbConnect();
+    await Subscriber.findOneAndUpdate(
+      { email },
+      { $setOnInsert: { email, source: "footer", locale: "en" } },
+      { upsert: true, returnDocument: "after" },
+    );
+  } catch (error) {
+    console.error("[api/email/subscribe] save error:", error);
+    return NextResponse.json(
+      { ok: false, error: "Could not save subscription" },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }

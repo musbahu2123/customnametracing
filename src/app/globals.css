@@ -116,6 +116,16 @@
   --lilac: #f0fdfa;
   --line: #d1fae5;
   --gradient-action: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+
+  /* System font stacks replacing the previous Google Fonts (Nunito for
+     body, Baloo 2 for headings). No network fetch, deterministic in every
+     environment. */
+  --font-nunito:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-baloo:
+    "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    sans-serif;
 }
 
 .dark {

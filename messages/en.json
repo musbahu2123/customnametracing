@@ -28,14 +28,14 @@
     "subscribe": "Subscribe"
   },
   "footer": {
-  "copyright": "All rights reserved.",
-  "fromMakers": "From the makers of",
-  "worksheets": "Worksheets",
-  "site": "Site",
-  "legal": "Legal",
-  "privacy": "Privacy",
-  "terms": "Terms"
-},
+    "copyright": "All rights reserved.",
+    "fromMakers": "From the makers of",
+    "worksheets": "Worksheets",
+    "site": "Site",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
   "meta": {
     "title": "Name Tracing Generator - Free Printable Worksheets",
     "description": "Create a free name tracing generator worksheet in seconds. Type a name, pick a style, download a print-ready PDF. No signup, no email."
@@ -68,7 +68,7 @@
       },
       {
         "q": "Do you support cursive and D'Nealian?",
-        "a": "Yes. Print, cursive, and D'Nealian styles are available. Each one uses correct letter formation, not a slanted print font."
+        "a": "Yes. Print, cursive, and Foundation styles are available. Each one uses correct letter formation, not a slanted print font."
       },
       {
         "q": "Do you store the names I type?",
@@ -82,7 +82,7 @@
     "style": "Style",
     "stylePrint": "Print",
     "styleCursive": "Cursive",
-    "styleDnealian": "D'Nealian",
+    "styleDnealian": "Foundation",
     "ink": "Ink",
     "inkDotted": "Dotted",
     "inkOutline": "Outline",
@@ -98,6 +98,15 @@
     "paperA4": "A4",
     "rows": "Rows",
     "columns": "Columns",
+    "repeat": "Repeat",
+    "letterCase": "Letter case",
+    "letterCaseUpper": "Uppercase",
+    "letterCaseLower": "Lowercase",
+    "letterCasePairs": "Aa-Zz",
+    "level": "Practice level",
+    "levelBeginner": "Beginner",
+    "levelKindergarten": "Kindergarten",
+    "levelIndependent": "Independent",
     "solid": "Solid",
     "blank": "Blank",
     "print": "Print worksheet",
@@ -107,9 +116,18 @@
     "letterSizeMedium": "Medium",
     "letterSizeLarge": "Large",
     "showGuides": "Show writing lines",
-    "previewTitle": "Worksheet preview"
+    "previewTitle": "Worksheet preview",
+    "pagePrev": "Previous",
+    "pageNext": "Next",
+    "pageOf": "Page {current} of {total}",
+    "zoomFit": "Fit",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "worksheet": {
-    "titleSuffix": "Name Tracing Worksheet"
+    "titleSuffix": "Name Tracing Worksheet",
+    "sectionLook": "Look",
+    "sectionTrace": "Trace",
+    "sectionWrite": "Write"
   }
 }

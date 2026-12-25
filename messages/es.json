@@ -28,14 +28,14 @@
     "subscribe": "Suscribirse"
   },
   "footer": {
-  "copyright": "Todos los derechos reservados.",
-  "fromMakers": "De los creadores de",
-  "worksheets": "Hojas",
-  "site": "Sitio",
-  "legal": "Legal",
-  "privacy": "Privacidad",
-  "terms": "Términos"
-},
+    "copyright": "Todos los derechos reservados.",
+    "fromMakers": "De los creadores de",
+    "worksheets": "Hojas",
+    "site": "Sitio",
+    "legal": "Legal",
+    "privacy": "Privacidad",
+    "terms": "Términos"
+  },
   "meta": {
     "title": "Generador de Caligrafía de Nombres - Hojas para Imprimir Gratis",
     "description": "Crea una hoja de caligrafía con nombre gratis en segundos. Escribe un nombre, elige un estilo y descarga un PDF listo para imprimir. Sin registro, sin correo."
@@ -67,8 +67,8 @@
         "a": "Sí. Se admiten ambos tamaños de papel. Elige el tamaño antes de imprimir o configúralo en el cuadro de impresión del navegador."
       },
       {
-        "q": "¿Admiten cursiva y D'Nealian?",
-        "a": "Sí. Los estilos imprenta, cursiva y D'Nealian están disponibles. Cada uno usa la formación correcta de las letras, no una fuente inclinada."
+        "q": "¿Admiten cursiva y Foundation?",
+        "a": "Sí. Los estilos imprenta, cursiva y Foundation están disponibles. Cada uno usa la formación correcta de las letras, no una fuente inclinada."
       },
       {
         "q": "¿Guardan los nombres que escribo?",
@@ -82,7 +82,7 @@
     "style": "Estilo",
     "stylePrint": "Imprenta",
     "styleCursive": "Cursiva",
-    "styleDnealian": "D'Nealian",
+    "styleDnealian": "Foundation",
     "ink": "Trazo",
     "inkDotted": "Punteado",
     "inkOutline": "Contorno",
@@ -98,6 +98,15 @@
     "paperA4": "A4",
     "rows": "Filas",
     "columns": "Columnas",
+    "repeat": "Repetir",
+    "letterCase": "Mayúsculas y minúsculas",
+    "letterCaseUpper": "Mayúsculas",
+    "letterCaseLower": "Minúsculas",
+    "letterCasePairs": "Aa-Zz",
+    "level": "Nivel de práctica",
+    "levelBeginner": "Principiante",
+    "levelKindergarten": "Jardín de infancia",
+    "levelIndependent": "Independiente",
     "solid": "Sólidas",
     "blank": "En blanco",
     "print": "Imprimir hoja",
@@ -107,9 +116,18 @@
     "letterSizeMedium": "Mediano",
     "letterSizeLarge": "Grande",
     "showGuides": "Mostrar líneas de escritura",
-    "previewTitle": "Vista previa de la hoja"
+    "previewTitle": "Vista previa de la hoja",
+    "pagePrev": "Anterior",
+    "pageNext": "Siguiente",
+    "pageOf": "Página {current} de {total}",
+    "zoomFit": "Ajustar",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
   },
   "worksheet": {
-    "titleSuffix": "Hoja de Caligrafía de Nombre"
+    "titleSuffix": "Hoja de Caligrafía de Nombre",
+    "sectionLook": "Mirar",
+    "sectionTrace": "Trazar",
+    "sectionWrite": "Escribir"
   }
 }

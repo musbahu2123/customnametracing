@@ -67,8 +67,8 @@
         "a": "Ja. Beide Papierformate werden unterstützt. Wähle das Format vor dem Drucken oder stelle es im Druckdialog deines Browsers ein."
       },
       {
-        "q": "Unterstützt ihr Schreibschrift und D'Nealian?",
-        "a": "Ja. Druckschrift, Schreibschrift und D'Nealian sind verfügbar. Jede verwendet korrekte Buchstabenformen, keine geneigte Druckschrift."
+        "q": "Unterstützt ihr Schreibschrift und Foundation?",
+        "a": "Ja. Druckschrift, Schreibschrift und Foundation sind verfügbar. Jede verwendet korrekte Buchstabenformen, keine geneigte Druckschrift."
       },
       {
         "q": "Speichert ihr die Namen, die ich eingebe?",
@@ -82,7 +82,7 @@
     "style": "Stil",
     "stylePrint": "Druckschrift",
     "styleCursive": "Schreibschrift",
-    "styleDnealian": "D'Nealian",
+    "styleDnealian": "Foundation",
     "ink": "Tinte",
     "inkDotted": "Gepunktet",
     "inkOutline": "Umriss",
@@ -98,6 +98,15 @@
     "paperA4": "A4",
     "rows": "Zeilen",
     "columns": "Spalten",
+    "repeat": "Wiederholen",
+    "letterCase": "Groß-/Kleinschreibung",
+    "letterCaseUpper": "Großbuchstaben",
+    "letterCaseLower": "Kleinbuchstaben",
+    "letterCasePairs": "Aa-Zz",
+    "level": "Übungsstufe",
+    "levelBeginner": "Anfänger",
+    "levelKindergarten": "Kindergarten",
+    "levelIndependent": "Selbstständig",
     "solid": "Ausgefüllt",
     "blank": "Leer",
     "print": "Arbeitsblatt drucken",
@@ -107,9 +116,18 @@
     "letterSizeMedium": "Mittel",
     "letterSizeLarge": "Groß",
     "showGuides": "Schreiblinien anzeigen",
-    "previewTitle": "Arbeitsblatt-Vorschau"
+    "previewTitle": "Arbeitsblatt-Vorschau",
+    "pagePrev": "Zurück",
+    "pageNext": "Weiter",
+    "pageOf": "Seite {current} von {total}",
+    "zoomFit": "Einpassen",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern"
   },
   "worksheet": {
-    "titleSuffix": "Namensschreib-Arbeitsblatt"
+    "titleSuffix": "Namensschreib-Arbeitsblatt",
+    "sectionLook": "Ansehen",
+    "sectionTrace": "Nachspuren",
+    "sectionWrite": "Schreiben"
   }
 }

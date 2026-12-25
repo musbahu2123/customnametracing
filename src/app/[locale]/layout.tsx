@@ -3,26 +3,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { Baloo_2, Nunito } from "next/font/google";
 import { routing } from "@/i18n/routing";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SponsoredSidebar from "@/components/SponsoredSidebar";
 import "../globals.css";
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const baloo = Baloo_2({
-  subsets: ["latin"],
-  variable: "--font-baloo",
-  weight: ["600", "700", "800"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -52,12 +37,9 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html
-      lang={locale}
-      className={`${nunito.variable} ${baloo.variable} h-full antialiased`}
-    >
+    <html lang={locale} className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
-         <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={messages}>
           <SiteHeader locale={locale} />
           <main className="flex-1">{children}</main>
           <SiteFooter locale={locale} />

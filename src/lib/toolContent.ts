@@ -36,7 +36,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Can I choose print or cursive style?",
-          a: "Yes. You can pick from three letter styles (Print, Cursive, D'Nealian) and five ink styles (Dotted, Outline, Faded, Solid, Blank).",
+          a: "Yes. You can pick from three letter styles (Print, Cursive, Foundation) and five ink styles (Dotted, Outline, Faded, Solid, Blank).",
         },
         {
           q: "What paper sizes are supported?",
@@ -66,7 +66,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Posso escolher estilo impresso ou cursivo?",
-          a: "Sim. Você pode escolher entre três estilos de letra (Impresso, Cursivo, D'Nealian) e cinco estilos de traço (Pontilhado, Contorno, Desbotado, Sólido, Em branco).",
+          a: "Sim. Você pode escolher entre três estilos de letra (Impresso, Cursivo, Foundation) e cinco estilos de traço (Pontilhado, Contorno, Desbotado, Sólido, Em branco).",
         },
         {
           q: "Quais tamanhos de papel são suportados?",
@@ -96,7 +96,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "¿Puedo elegir estilo imprenta o cursiva?",
-          a: "Sí. Puedes elegir entre tres estilos de letra (Imprenta, Cursiva, D'Nealian) y cinco estilos de trazo (Punteado, Contorno, Desvanecido, Sólido, En blanco).",
+          a: "Sí. Puedes elegir entre tres estilos de letra (Imprenta, Cursiva, Foundation) y cinco estilos de trazo (Punteado, Contorno, Desvanecido, Sólido, En blanco).",
         },
         {
           q: "¿Qué tamaños de papel son compatibles?",
@@ -126,7 +126,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Kann ich Druck- oder Schreibschrift wählen?",
-          a: "Ja. Du kannst zwischen drei Schriftstilen (Druckschrift, Schreibschrift, D'Nealian) und fünf Strichstilen (Gepunktet, Umriss, Verblasst, Durchgezogen, Leer) wählen.",
+          a: "Ja. Du kannst zwischen drei Schriftstilen (Druckschrift, Schreibschrift, Foundation) und fünf Strichstilen (Gepunktet, Umriss, Verblasst, Durchgezogen, Leer) wählen.",
         },
         {
           q: "Welche Papierformate werden unterstützt?",
@@ -406,7 +406,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Can I generate the same name in print and cursive to compare?",
-          a: "Yes. Use the Style picker above to switch between Print, Cursive, and D'Nealian for the same name. Print each one and compare the letter formations side by side.",
+          a: "Yes. Use the Style picker above to switch between Print, Cursive, and Foundation for the same name. Print each one and compare the letter formations side by side.",
         },
         {
           q: "Do you store the names I type?",
@@ -436,7 +436,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Posso gerar o mesmo nome em impresso e cursivo para comparar?",
-          a: "Sim. Use o seletor de Estilo acima para alternar entre Impresso, Cursivo e D'Nealian para o mesmo nome. Imprima cada um e compare as formações lado a lado.",
+          a: "Sim. Use o seletor de Estilo acima para alternar entre Impresso, Cursivo e Foundation para o mesmo nome. Imprima cada um e compare as formações lado a lado.",
         },
         {
           q: "Vocês guardam os nomes que escrevo?",
@@ -466,7 +466,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "¿Puedo generar el mismo nombre en imprenta y cursiva para comparar?",
-          a: "Sí. Usa el selector de Estilo de arriba para alternar entre Imprenta, Cursiva y D'Nealian para el mismo nombre. Imprime cada uno y compara las formaciones lado a lado.",
+          a: "Sí. Usa el selector de Estilo de arriba para alternar entre Imprenta, Cursiva y Foundation para el mismo nombre. Imprime cada uno y compara las formaciones lado a lado.",
         },
         {
           q: "¿Guardan los nombres que escribo?",
@@ -496,7 +496,7 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         },
         {
           q: "Kann ich denselben Namen in Druck- und Schreibschrift zum Vergleichen erzeugen?",
-          a: "Ja. Nutze die Stil-Auswahl oben, um für denselben Namen zwischen Druckschrift, Schreibschrift und D'Nealian zu wechseln. Drucke beide aus und vergleiche die Buchstabenformen nebeneinander.",
+          a: "Ja. Nutze die Stil-Auswahl oben, um für denselben Namen zwischen Druckschrift, Schreibschrift und Foundation zu wechseln. Drucke beide aus und vergleiche die Buchstabenformen nebeneinander.",
         },
         {
           q: "Speichert ihr die Namen, die ich eingebe?",
@@ -878,11 +878,11 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         "Free kindergarten name tracing worksheets with school-style guidelines and fading ink progression. Print-ready PDF, no signup.",
       h1: "Kindergarten Name Tracing Worksheets",
       intro:
-        "Kindergarten name tracing worksheets aligned with school handwriting expectations for standard print or D'Nealian.",
+        "Kindergarten name tracing worksheets aligned with school handwriting expectations for standard print or Foundation.",
       faqs: [
         {
           q: "Are these kindergarten name tracing worksheets aligned with school standards?",
-          a: "Yes. The worksheets support standard print (Zaner-Bloser style) and D'Nealian, which are the two most common handwriting curricula used in US kindergartens. Choose the style your school teaches using the Style picker.",
+          a: "Yes. The worksheets support standard print (Zaner-Bloser style) and Foundation, which are the two most common handwriting curricula used in US kindergartens. Choose the style your school teaches using the Style picker.",
         },
         {
           q: "What ink progression is best for kindergarten?",
@@ -893,8 +893,8 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
           a: "Ages 5 to 6. Most children in this range can hold a pencil correctly and are learning to write their name with proper letter formation.",
         },
         {
-          q: "Do you support D'Nealian style?",
-          a: "Yes. D'Nealian is available in the Style picker. D'Nealian uses slanted print with entry and exit strokes, which eases the transition to cursive later.",
+          q: "Do you support Foundation style?",
+          a: "Yes. Foundation is available in the Style picker. Foundation uses slanted print with entry and exit strokes, which eases the transition to cursive later.",
         },
         {
           q: "Do you store the names I type?",
@@ -908,11 +908,11 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         "Folhas de caligrafia de nome para jardim de infância grátis, com linhas de estilo escolar e progressão de traço desbotado. PDF pronto para imprimir, sem cadastro.",
       h1: "Folhas de Caligrafia de Nome para Jardim de Infância",
       intro:
-        "Folhas de caligrafia de nome para jardim de infância alinhadas com as expectativas escolares de caligrafia para impresso padrão ou D'Nealian.",
+        "Folhas de caligrafia de nome para jardim de infância alinhadas com as expectativas escolares de caligrafia para impresso padrão ou Foundation.",
       faqs: [
         {
           q: "Estas folhas de caligrafia de nome para jardim de infância estão alinhadas com os padrões escolares?",
-          a: "Sim. As folhas suportam impresso padrão (estilo Zaner-Bloser) e D'Nealian, os dois currículos de caligrafia mais comuns nos jardins de infância dos EUA. Escolha o estilo que sua escola ensina usando o seletor de Estilo.",
+          a: "Sim. As folhas suportam impresso padrão (estilo Zaner-Bloser) e Foundation, os dois currículos de caligrafia mais comuns nos jardins de infância dos EUA. Escolha o estilo que sua escola ensina usando o seletor de Estilo.",
         },
         {
           q: "Qual progressão de traço é melhor para o jardim de infância?",
@@ -923,8 +923,8 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
           a: "De 5 a 6 anos. A maioria das crianças nessa faixa consegue segurar o lápis corretamente e está aprendendo a escrever o nome com formação correta das letras.",
         },
         {
-          q: "Vocês suportam o estilo D'Nealian?",
-          a: "Sim. O D'Nealian está disponível no seletor de Estilo. O D'Nealian usa impresso inclinado com traços de entrada e saída, o que facilita a transição para cursiva depois.",
+          q: "Vocês suportam o estilo Foundation?",
+          a: "Sim. O Foundation está disponível no seletor de Estilo. O Foundation usa impresso inclinado com traços de entrada e saída, o que facilita a transição para cursiva depois.",
         },
         {
           q: "Vocês guardam os nomes que escrevo?",
@@ -938,11 +938,11 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         "Hojas de caligrafía de nombre para jardín de infancia gratis, con líneas de estilo escolar y progresión de trazo desvanecido. PDF listo para imprimir, sin registro.",
       h1: "Hojas de Caligrafía de Nombre para Jardín de Infancia",
       intro:
-        "Hojas de caligrafía de nombre para jardín de infancia alineadas con las expectativas escolares de caligrafía para imprenta estándar o D'Nealian.",
+        "Hojas de caligrafía de nombre para jardín de infancia alineadas con las expectativas escolares de caligrafía para imprenta estándar o Foundation.",
       faqs: [
         {
           q: "¿Estas hojas de caligrafía de nombre para jardín de infancia están alineadas con los estándares escolares?",
-          a: "Sí. Las hojas admiten imprenta estándar (estilo Zaner-Bloser) y D'Nealian, los dos currículos de caligrafía más comunes en los jardines de infancia de EE. UU. Elige el estilo que enseña tu escuela con el selector de Estilo.",
+          a: "Sí. Las hojas admiten imprenta estándar (estilo Zaner-Bloser) y Foundation, los dos currículos de caligrafía más comunes en los jardines de infancia de EE. UU. Elige el estilo que enseña tu escuela con el selector de Estilo.",
         },
         {
           q: "¿Qué progresión de trazo es mejor para jardín de infancia?",
@@ -953,8 +953,8 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
           a: "De 5 a 6 años. La mayoría de los niños en ese rango puede sujetar el lápiz correctamente y está aprendiendo a escribir su nombre con formación correcta de las letras.",
         },
         {
-          q: "¿Admiten el estilo D'Nealian?",
-          a: "Sí. El D'Nealian está disponible en el selector de Estilo. El D'Nealian usa imprenta inclinada con trazos de entrada y salida, lo que facilita la transición a cursiva después.",
+          q: "¿Admiten el estilo Foundation?",
+          a: "Sí. El Foundation está disponible en el selector de Estilo. El Foundation usa imprenta inclinada con trazos de entrada y salida, lo que facilita la transición a cursiva después.",
         },
         {
           q: "¿Guardan los nombres que escribo?",
@@ -968,11 +968,11 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
         "Kostenlose Kindergarten-Namensschreib-Arbeitsblätter mit schulischen Linien und verblassender Strich-Progression. Druckfertiges PDF, keine Anmeldung.",
       h1: "Kindergarten-Namensschreib-Arbeitsblätter",
       intro:
-        "Kindergarten-Namensschreib-Arbeitsblätter, ausgerichtet an den schulischen Schreiberwartungen für Standard-Druckschrift oder D'Nealian.",
+        "Kindergarten-Namensschreib-Arbeitsblätter, ausgerichtet an den schulischen Schreiberwartungen für Standard-Druckschrift oder Foundation.",
       faqs: [
         {
           q: "Sind diese Kindergarten-Namensschreib-Arbeitsblätter an Schulstandards ausgerichtet?",
-          a: "Ja. Die Arbeitsblätter unterstützen Standard-Druckschrift (Zaner-Bloser-Stil) und D'Nealian, die zwei häufigsten Schreib-Lehrpläne in US-Kindergärten. Wähle den Stil, den deine Schule lehrt, über die Stil-Auswahl.",
+          a: "Ja. Die Arbeitsblätter unterstützen Standard-Druckschrift (Zaner-Bloser-Stil) und Foundation, die zwei häufigsten Schreib-Lehrpläne in US-Kindergärten. Wähle den Stil, den deine Schule lehrt, über die Stil-Auswahl.",
         },
         {
           q: "Welche Strich-Progression ist für den Kindergarten am besten?",
@@ -983,8 +983,8 @@ const CONTENT: Record<string, Record<string, ToolContent>> = {
           a: "Für 5 bis 6 Jahre. Die meisten Kinder in diesem Bereich können den Stift richtig halten und lernen, ihren Namen mit korrekter Buchstabenbildung zu schreiben.",
         },
         {
-          q: "Unterstützt ihr den D'Nealian-Stil?",
-          a: "Ja. D'Nealian ist in der Stil-Auswahl verfügbar. D'Nealian nutzt geneigte Druckschrift mit Ein- und Ausgangsstrichen, was den späteren Übergang zur Schreibschrift erleichtert.",
+          q: "Unterstützt ihr den Foundation-Stil?",
+          a: "Ja. Foundation ist in der Stil-Auswahl verfügbar. Foundation nutzt geneigte Druckschrift mit Ein- und Ausgangsstrichen, was den späteren Übergang zur Schreibschrift erleichtert.",
         },
         {
           q: "Speichert ihr die Namen, die ich eingebe?",
@@ -1264,7 +1264,7 @@ const ABOUT: Record<string, AboutContent> = {
     ctaSubtitle: "Type a name, pick a style, and print. It takes less than a minute and costs nothing.",
     ctaButton: "Start tracing free",
     features: [
-      { title: "Three letter styles", description: "Print, Cursive, and D'Nealian. Switch styles for the same name." },
+      { title: "Three letter styles", description: "Print, Cursive, and Foundation. Switch styles for the same name." },
       { title: "Five ink styles", description: "Dotted, Outline, Faded, Solid, and Blank for any skill level." },
       { title: "Three guideline styles", description: "Standard, Blue-Red-Blue, and Sky-Grass-Worm writing lines." },
       { title: "Two paper sizes", description: "US Letter and A4, so it prints correctly wherever you are." },
@@ -1307,7 +1307,7 @@ const ABOUT: Record<string, AboutContent> = {
     ctaSubtitle: "Digite um nome, escolha um estilo e imprima. Leva menos de um minuto e não custa nada.",
     ctaButton: "Comece a traçar grátis",
     features: [
-      { title: "Três estilos de letra", description: "Impresso, Cursivo e D'Nealian. Alterne estilos para o mesmo nome." },
+      { title: "Três estilos de letra", description: "Impresso, Cursivo e Foundation. Alterne estilos para o mesmo nome." },
       { title: "Cinco estilos de traço", description: "Pontilhado, Contorno, Desbotado, Sólido e Em branco para qualquer nível." },
       { title: "Três estilos de linha", description: "Linhas de escrita Padrão, Azul-Vermelho-Azul e Céu-Grama-Minhoca." },
       { title: "Dois tamanhos de papel", description: "Carta (EUA) e A4, para imprimir corretamente onde você estiver." },
@@ -1350,7 +1350,7 @@ const ABOUT: Record<string, AboutContent> = {
     ctaSubtitle: "Escribe un nombre, elige un estilo e imprime. Toma menos de un minuto y no cuesta nada.",
     ctaButton: "Empieza a trazar gratis",
     features: [
-      { title: "Tres estilos de letra", description: "Imprenta, Cursiva y D'Nealian. Cambia de estilo para el mismo nombre." },
+      { title: "Tres estilos de letra", description: "Imprenta, Cursiva y Foundation. Cambia de estilo para el mismo nombre." },
       { title: "Cinco estilos de trazo", description: "Punteado, Contorno, Desvanecido, Sólido y En blanco para cualquier nivel." },
       { title: "Tres estilos de línea", description: "Líneas Estándar, Azul-Rojo-Azul y Cielo-Pasto-Gusano." },
       { title: "Dos tamaños de papel", description: "Carta (EE. UU.) y A4, para imprimir correctamente donde estés." },
@@ -1393,7 +1393,7 @@ const ABOUT: Record<string, AboutContent> = {
     ctaSubtitle: "Gib einen Namen ein, wähle einen Stil und drucke. Dauert weniger als eine Minute und kostet nichts.",
     ctaButton: "Kostenlos mit dem Nachspuren starten",
     features: [
-      { title: "Drei Schriftstile", description: "Druckschrift, Schreibschrift und D'Nealian. Wechsle den Stil für denselben Namen." },
+      { title: "Drei Schriftstile", description: "Druckschrift, Schreibschrift und Foundation. Wechsle den Stil für denselben Namen." },
       { title: "Fünf Strichstile", description: "Gepunktet, Umriss, Verblasst, Durchgezogen und Leer für jedes Niveau." },
       { title: "Drei Linienstile", description: "Standard-, Blau-Rot-Blau- und Himmel-Gras-Wurm-Schreiblinien." },
       { title: "Zwei Papierformate", description: "US Letter und A4, damit es überall korrekt druckt." },

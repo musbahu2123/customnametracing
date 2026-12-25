@@ -7,15 +7,18 @@ import {
   renderWorksheetHtml,
   type FontSize,
   type Ink,
+  type LetterCase,
   type LineStyle,
   type Mode,
   type Style,
+  type WorksheetConfig,
 } from "@/lib/renderWorksheet";
 import { track } from "@/lib/analytics";
 import StylePicker from "@/components/StylePicker";
 import LineStylePicker from "@/components/LineStylePicker";
 import WorksheetPreview from "@/components/WorksheetPreview";
 import PrintButton from "@/components/PrintButton";
+import DownloadPdfButton from "@/components/DownloadPdfButton";
 
 interface TracingGeneratorProps {
   mode?: Mode;
@@ -44,6 +47,7 @@ export default function TracingGenerator({
 }: TracingGeneratorProps) {
   const t = useTranslations("generator");
   const tw = useTranslations("worksheet");
+  const ta = useTranslations("actions");
   const locale = useLocale();
 
   const [name, setName] = useState(initialName ?? "Emma");
@@ -59,6 +63,39 @@ export default function TracingGenerator({
   const [columns, setColumns] = useState(
     mode === "letters" || mode === "numbers" ? 3 : 1,
   );
+  const [repeat, setRepeat] = useState(1);
+  const [letterCase, setLetterCase] = useState<LetterCase>("upper");
+  const [level, setLevel] = useState<"beginner" | "kindergarten" | "independent">(
+    "kindergarten",
+  );
+
+  const dottedAllowed = style === "print";
+
+  useEffect(() => {
+    if (ink === "dotted" && !dottedAllowed) {
+      setInk("solid");
+    }
+  }, [style, ink, dottedAllowed]);
+
+  const applyPreset = (preset: "beginner" | "kindergarten" | "independent") => {
+    setLevel(preset);
+    if (preset === "beginner") {
+      setFontSize("large");
+      setRows(6);
+      setReferenceRows(1);
+      setBlankRows(1);
+    } else if (preset === "kindergarten") {
+      setFontSize("medium");
+      setRows(6);
+      setReferenceRows(1);
+      setBlankRows(2);
+    } else {
+      setFontSize("medium");
+      setRows(8);
+      setReferenceRows(1);
+      setBlankRows(6);
+    }
+  };
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -84,25 +121,31 @@ export default function TracingGenerator({
     window.history.replaceState({}, "", nextUrl);
   }, [name]);
 
-  const html = useMemo(
-    () =>
-      renderWorksheetHtml({
-        text: name.trim() || " ",
-        mode,
-        style,
-        ink,
-        lineStyle,
-        rows,
-        referenceRows,
-        blankRows,
-        paper,
-        watermark,
-        fontSize,
-        showGuides,
-        columns,
-        locale,
-        titleSuffix: tw("titleSuffix"),
-      }),
+  const config: WorksheetConfig = useMemo(
+    () => ({
+      text: name.trim(),
+      mode,
+      style,
+      ink,
+      lineStyle,
+      rows,
+      referenceRows,
+      blankRows,
+      paper,
+      watermark,
+      fontSize,
+      showGuides,
+      columns,
+      repeat,
+      letterCase,
+      locale,
+      titleSuffix: tw("titleSuffix"),
+      sectionLabels: {
+        look: tw("sectionLook"),
+        trace: tw("sectionTrace"),
+        write: tw("sectionWrite"),
+      },
+    }),
     [
       name,
       mode,
@@ -117,10 +160,14 @@ export default function TracingGenerator({
       fontSize,
       showGuides,
       columns,
+      repeat,
+      letterCase,
       locale,
       tw,
     ],
   );
+
+  const html = useMemo(() => renderWorksheetHtml(config), [config]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -181,6 +228,29 @@ export default function TracingGenerator({
         </div>
 
         <div>
+          <label
+            htmlFor="level-select"
+            className="block text-xs font-bold text-ink mb-1"
+          >
+            {t("level")}
+          </label>
+          <select
+            id="level-select"
+            value={level}
+            onChange={(e) =>
+              applyPreset(
+                e.target.value as "beginner" | "kindergarten" | "independent",
+              )
+            }
+            className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+          >
+            <option value="beginner">{t("levelBeginner")}</option>
+            <option value="kindergarten">{t("levelKindergarten")}</option>
+            <option value="independent">{t("levelIndependent")}</option>
+          </select>
+        </div>
+
+        <div>
           <span className="block text-xs font-bold text-ink mb-1">
             {t("style")}
           </span>
@@ -208,7 +278,9 @@ export default function TracingGenerator({
               onChange={(e) => setInk(e.target.value as Ink)}
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
             >
-              <option value="dotted">{t("inkDotted")}</option>
+              <option value="dotted" disabled={!dottedAllowed}>
+                {t("inkDotted")}
+              </option>
               <option value="outline">{t("inkOutline")}</option>
               <option value="faded">{t("inkFaded")}</option>
               <option value="solid">{t("inkSolid")}</option>
@@ -349,10 +421,57 @@ export default function TracingGenerator({
               max={6}
               value={columns}
               onChange={(e) =>
-                setColumns(Math.max(1, Math.min(6, Number(e.target.value) || 1)))
+                setColumns(
+                  Math.max(1, Math.min(6, Number(e.target.value) || 1)),
+                )
               }
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
             />
+          </div>
+        )}
+
+        {(mode === "name" || mode === "words" || mode === "sight-words") && (
+          <div>
+            <label
+              htmlFor="repeat-input"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("repeat")}
+            </label>
+            <input
+              id="repeat-input"
+              type="number"
+              min={1}
+              max={5}
+              value={repeat}
+              onChange={(e) =>
+                setRepeat(
+                  Math.max(1, Math.min(5, Number(e.target.value) || 1)),
+                )
+              }
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            />
+          </div>
+        )}
+
+        {mode === "letters" && (
+          <div>
+            <label
+              htmlFor="letter-case-select"
+              className="block text-xs font-bold text-ink mb-1"
+            >
+              {t("letterCase")}
+            </label>
+            <select
+              id="letter-case-select"
+              value={letterCase}
+              onChange={(e) => setLetterCase(e.target.value as LetterCase)}
+              className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+            >
+              <option value="upper">{t("letterCaseUpper")}</option>
+              <option value="lower">{t("letterCaseLower")}</option>
+              <option value="pairs">{t("letterCasePairs")}</option>
+            </select>
           </div>
         )}
 
@@ -369,6 +488,8 @@ export default function TracingGenerator({
           }}
           label={t("print")}
         />
+
+        <DownloadPdfButton config={config} label={ta("download")} />
 
         <p className="text-xs text-ink-soft">{t("privacyNote")}</p>
       </div>

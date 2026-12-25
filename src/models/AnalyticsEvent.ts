@@ -5,6 +5,7 @@ const EVENT_NAMES = [
   "worksheet_preview_rendered",
   "print_clicked",
   "print_dialog_opened",
+  "pdf_download",
   "bulk_attempt",
   "checkout_start",
   "purchase",
@@ -65,13 +66,8 @@ const analyticsEventSchema = new mongoose.Schema(
   },
 );
 
-// Recent events across all types (dashboard feed)
 analyticsEventSchema.index({ createdAt: -1 });
-
-// Per-event counts over time (dashboard cards, event distribution)
 analyticsEventSchema.index({ event: 1, createdAt: -1 });
-
-// Top pages (print clicks per page)
 analyticsEventSchema.index({ path: 1, event: 1, createdAt: -1 });
 
 const AnalyticsEvent =

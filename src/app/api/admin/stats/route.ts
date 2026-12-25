@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
       printClicks,
       printDialogs,
       previewRenders,
+      pdfDownloads,
       emailSignups,
       recentEvents,
     ] = await Promise.all([
@@ -30,6 +31,7 @@ export async function GET(request: NextRequest) {
       AnalyticsEvent.countDocuments({ event: "print_clicked" }),
       AnalyticsEvent.countDocuments({ event: "print_dialog_opened" }),
       AnalyticsEvent.countDocuments({ event: "worksheet_preview_rendered" }),
+      AnalyticsEvent.countDocuments({ event: "pdf_download" }),
       AnalyticsEvent.countDocuments({ event: "email_signup" }),
       AnalyticsEvent.find()
         .sort({ createdAt: -1 })
@@ -44,6 +46,7 @@ export async function GET(request: NextRequest) {
       printClicks,
       printDialogs,
       previewRenders,
+      pdfDownloads,
       emailSignups,
       recentEvents: JSON.parse(JSON.stringify(recentEvents)),
     });

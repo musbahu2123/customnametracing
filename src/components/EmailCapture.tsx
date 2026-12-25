@@ -37,15 +37,16 @@ export default function EmailCapture() {
   return (
     <div className="max-w-xl mx-auto text-center">
       <h3 className="font-heading font-bold text-ink mb-1">
-        Free worksheet guide
+        Free worksheet updates
       </h3>
       <p className="text-sm text-ink-soft mb-4">
-        Get our Top 100 baby names checklist, free.
+        We&apos;re building new free worksheets and tools. Leave your email and
+        we&apos;ll let you know when they&apos;re ready.
       </p>
 
       {status === "done" ? (
         <p className="text-sm font-semibold text-violet">
-          Check your inbox. The guide is on its way.
+          Thanks — we&apos;ll email you when it&apos;s ready.
         </p>
       ) : (
         <form
@@ -65,7 +66,7 @@ export default function EmailCapture() {
             disabled={status === "loading"}
             className="rounded-pill bg-violet text-white text-sm font-bold px-5 py-2 hover:bg-violet-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {status === "loading" ? "Sending..." : "Get the guide"}
+            {status === "loading" ? "Sending..." : "Notify me"}
           </button>
         </form>
       )}

@@ -4,14 +4,11 @@ import { z } from "zod";
 import dbConnect from "@/lib/dbConnect";
 import AnalyticsEvent from "@/models/AnalyticsEvent";
 
-
-
-// Client can only fire these. Server-only events (purchase) are created
-// directly from the webhook handler, never through this endpoint.
 const CLIENT_EVENT_NAMES = [
   "worksheet_preview_rendered",
   "print_clicked",
   "print_dialog_opened",
+  "pdf_download",
   "bulk_attempt",
   "checkout_start",
   "email_signup",
@@ -27,9 +24,6 @@ const eventSchema = z.object({
   metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
-// Soft in-memory rate limit. Not a security boundary: each Vercel lambda
-// has its own map, and the map resets on cold start. Its job is to stop
-// a stuck client from hammering the endpoint during a dev session.
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX = 30;
@@ -56,7 +50,6 @@ export async function POST(request: NextRequest) {
       "unknown";
 
     if (!checkRateLimit(ip)) {
-      // Return 202 so the client does not retry. Rate limit is silent.
       return NextResponse.json({ ok: true }, { status: 202 });
     }
 
@@ -85,7 +78,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[api/events] error:", error);
-    // Never surface tracking errors to the user. Always 202.
     return NextResponse.json({ ok: true }, { status: 202 });
   }
 }

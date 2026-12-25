@@ -13,7 +13,7 @@ interface StylePickerProps {
 const LABELS: Record<Style, string> = {
   print: "Print",
   cursive: "Cursive",
-  dnealian: "D'Nealian",
+  dnealian: "Foundation",
 };
 
 const DEFAULT_STYLES: readonly Style[] = ["print", "cursive", "dnealian"];

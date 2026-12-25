@@ -97,13 +97,16 @@ export async function generatePdfFromHtml(
       },
     });
 
-    const pageCount = await page.evaluate((marginY) => {
-      const mmToPx = 3.78;
-      const pageHeightMm = 297;
-      const contentHeightPx = (pageHeightMm - marginY * 2) * mmToPx;
-      const bodyHeight = document.body.getBoundingClientRect().height;
-      return Math.max(1, Math.ceil(bodyHeight / contentHeightPx));
-    }, marginY);
+    const pageCount = await page.evaluate(
+      (marginY, pageHeightMm) => {
+        const mmToPx = 3.78;
+        const contentHeightPx = (pageHeightMm - marginY * 2) * mmToPx;
+        const bodyHeight = document.body.getBoundingClientRect().height;
+        return Math.max(1, Math.ceil(bodyHeight / contentHeightPx));
+      },
+      marginY,
+      format === "Letter" ? 279.4 : 297,
+    );
 
     return {
       buffer: Buffer.from(pdfBuffer),
