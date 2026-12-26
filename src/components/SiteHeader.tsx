@@ -34,7 +34,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b-2 border-line bg-paper/95 backdrop-blur-sm">
-      <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between gap-2 md:gap-4">
         <Link
           href={`/${locale}`}
           className="flex items-center gap-2 font-heading font-extrabold text-ink text-sm sm:text-lg shrink min-w-0"
@@ -53,7 +53,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
               N
             </text>
           </svg>
-          <span className="inline max-w-[55vw] truncate">Custom Name Tracing</span>
+          <span className="inline text-sm sm:text-lg whitespace-nowrap">Custom Name Tracing</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">

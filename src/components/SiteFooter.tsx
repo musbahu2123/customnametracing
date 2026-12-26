@@ -19,10 +19,10 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
 
   const year = await getCurrentYear();
   return (
-    <footer className="border-t-2 border-line bg-lilac mt-16">
-      <div className="max-w-5xl mx-auto px-4 py-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
+    <footer className="border-t-2 border-line bg-lilac mt-8 md:mt-16">
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 py-6 md:py-10">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+          <div className="col-span-2 md:col-span-1">
             <Link
               href={`/${locale}`}
               className="flex items-center gap-2 font-heading font-extrabold text-ink text-lg mb-2"
@@ -127,11 +127,11 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-line pt-6">
+        <div className="mt-6 md:mt-10 border-t border-line pt-6">
           <EmailCapture />
         </div>
 
-        <div className="mt-10 pt-6 border-t border-line text-center text-xs text-ink-soft">
+        <div className="mt-6 pt-4 md:mt-10 md:pt-6 border-t border-line text-center text-xs text-ink-soft">
           <p>
             © {year} Custom Name Tracing. {tf("copyright")}
           </p>
