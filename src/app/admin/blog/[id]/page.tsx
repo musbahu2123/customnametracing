@@ -103,6 +103,8 @@ export default function EditBlogPostPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const selectedStatus = submitter?.value === "published" ? "published" : submitter?.value === "draft" ? "draft" : status;
     setError("");
     setSaved(false);
     setIsSaving(true);
@@ -120,7 +122,7 @@ export default function EditBlogPostPage() {
         metaDescription: metaDescription.trim(),
         focusKeyword: focusKeyword.trim(),
         featured,
-        status,
+        status: selectedStatus,
       };
 
       const res = await fetch(`/api/admin/blog/${id}`, {
@@ -131,6 +133,7 @@ export default function EditBlogPostPage() {
       const data = await res.json();
 
       if (res.ok) {
+        setStatus(selectedStatus);
         setSaved(true);
         setTimeout(() => setSaved(false), 2000);
       } else {
@@ -223,219 +226,190 @@ export default function EditBlogPostPage() {
           </div>
         )}
 
-        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Title
-            </label>
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              required
-              maxLength={200}
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Slug
-            </label>
-            <input
-              type="text"
-              value={slug}
-              onChange={(e) => setSlug(slugify(e.target.value))}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm font-mono text-ink focus:outline-none focus:border-violet"
-              required
-              maxLength={200}
-            />
-            <p className="text-xs text-ink-soft mt-1">
-              URL: /en/blog/{slug || "your-slug"}
-            </p>
-          </div>
-
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5">
-          <label className="block text-xs font-bold text-ink mb-2">
-            Content
-          </label>
-          <RichTextEditor value={content} onChange={setContent} height={500} />
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
-          <h3 className="font-heading text-sm font-bold text-ink">
-            SEO (optional)
-          </h3>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Meta title
-            </label>
-            <input
-              type="text"
-              value={metaTitle}
-              onChange={(e) => setMetaTitle(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              maxLength={200}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Meta description
-            </label>
-            <textarea
-              value={metaDescription}
-              onChange={(e) => setMetaDescription(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
-              maxLength={500}
-              rows={2}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Focus keyword
-            </label>
-            <input
-              type="text"
-              value={focusKeyword}
-              onChange={(e) => setFocusKeyword(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              maxLength={100}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Description
-            </label>
-            <textarea
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
-              required
-              maxLength={500}
-              rows={3}
-            />
-            <p className="text-xs text-ink-soft mt-1">
-              {description.length} / 500
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-ink mb-1">
-                Category
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-ink mb-1">
-                Read time
-              </label>
-              <input
-                type="text"
-                value={readTime}
-                onChange={(e) => setReadTime(e.target.value)}
-                className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-                maxLength={50}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Featured image URL (optional)
-            </label>
-            <input
-              type="text"
-              value={image}
-              onChange={(e) => setImage(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              maxLength={500}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
-          <div className="flex items-center gap-2">
-            <input
-              id="featured"
-              type="checkbox"
-              checked={featured}
-              onChange={(e) => setFeatured(e.target.checked)}
-            />
-            <label htmlFor="featured" className="text-sm text-ink">
-              Featured post
-            </label>
-          </div>
-
-          <div>
-            <div className="text-xs font-bold text-ink mb-2">Status</div>
-            <div className="flex gap-4">
-              <label className="flex items-center gap-2 text-sm text-ink cursor-pointer">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <div className="min-w-0 space-y-6">
+            <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Title
+                </label>
                 <input
-                  type="radio"
-                  name="status"
-                  value="draft"
-                  checked={status === "draft"}
-                  onChange={() => setStatus("draft")}
+                  type="text"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+                  required
+                  maxLength={200}
                 />
-                Draft
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink cursor-pointer">
-                <input
-                  type="radio"
-                  name="status"
-                  value="published"
-                  checked={status === "published"}
-                  onChange={() => setStatus("published")}
-                />
-                Published
-              </label>
-            </div>
-            {publishedAt && (
-              <p className="text-xs text-ink-soft mt-2">
-                Published on {new Date(publishedAt).toLocaleString()}
-              </p>
-            )}
-          </div>
-        </div>
+              </div>
 
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="submit"
-            disabled={isSaving}
-            className="rounded-pill bg-violet text-white font-bold px-6 py-2.5 text-sm hover:bg-violet-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isSaving ? "Saving..." : "Save changes"}
-          </button>
-          <Link
-            href="/admin/blog"
-            className="rounded-pill border-2 border-line text-ink font-bold px-6 py-2.5 text-sm hover:bg-lilac transition-colors"
-          >
-            Cancel
-          </Link>
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="ml-auto rounded-pill border-2 border-destructive/30 text-destructive font-bold px-6 py-2.5 text-sm hover:bg-destructive/10 transition-colors disabled:opacity-50"
-          >
-            {isDeleting ? "Deleting..." : "Delete post"}
-          </button>
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Slug
+                </label>
+                <input
+                  type="text"
+                  value={slug}
+                  onChange={(e) => setSlug(slugify(e.target.value))}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm font-mono text-ink focus:outline-none focus:border-violet"
+                  required
+                  maxLength={200}
+                />
+                <p className="text-xs text-ink-soft mt-1">
+                  URL: /en/blog/{slug || "your-slug"}
+                </p>
+              </div>
+
+            </div>
+
+            <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Description
+                </label>
+                <textarea
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
+                  required
+                  maxLength={500}
+                  rows={3}
+                />
+                <p className="text-xs text-ink-soft mt-1">
+                  {description.length} / 500
+                </p>
+              </div>
+
+            </div>
+
+            <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+              <h3 className="font-heading text-sm font-bold text-ink">
+                SEO (optional)
+              </h3>
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Meta title
+                </label>
+                <input
+                  type="text"
+                  value={metaTitle}
+                  onChange={(e) => setMetaTitle(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+                  maxLength={200}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Meta description
+                </label>
+                <textarea
+                  value={metaDescription}
+                  onChange={(e) => setMetaDescription(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
+                  maxLength={500}
+                  rows={2}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Focus keyword
+                </label>
+                <input
+                  type="text"
+                  value={focusKeyword}
+                  onChange={(e) => setFocusKeyword(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+                  maxLength={100}
+                />
+              </div>
+            </div>
+
+            <div className="rounded-card border-2 border-line bg-surface p-5">
+              <label className="block text-xs font-bold text-ink mb-2">
+                Content
+              </label>
+              <RichTextEditor value={content} onChange={setContent} height={500} />
+            </div>
+
+          </div>
+          <aside className="space-y-4 lg:sticky lg:top-20">
+            <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+              <div className="flex items-center gap-2">
+                <input
+                  id="featured"
+                  type="checkbox"
+                  checked={featured}
+                  onChange={(e) => setFeatured(e.target.checked)}
+                />
+                <label htmlFor="featured" className="text-sm text-ink">
+                  Featured post
+                </label>
+              </div>
+
+              {publishedAt && <p className="text-xs text-ink-soft">Published on {new Date(publishedAt).toLocaleString()}</p>}
+              <div className="flex flex-col gap-2">
+                {status === "published" && <button type="submit" name="intent" value="published" disabled={isSaving} className="rounded-pill bg-violet text-white font-bold px-4 py-2.5 text-sm hover:bg-violet-hover disabled:opacity-50">{isSaving ? "Saving..." : "Save changes"}</button>}
+                <button type="submit" name="intent" value="draft" disabled={isSaving}
+                  className="rounded-pill border-2 border-line text-ink font-bold px-4 py-2.5 text-sm hover:bg-lilac disabled:opacity-50">
+                  {isSaving ? "Saving..." : "Save draft"}
+                </button>
+                {status !== "published" && <button type="submit" name="intent" value="published" disabled={isSaving}
+                  className="rounded-pill bg-violet text-white font-bold px-4 py-2.5 text-sm hover:bg-violet-hover disabled:opacity-50">
+                  {isSaving ? "Saving..." : "Publish post"}
+                </button>}
+                <Link href="/admin/blog" className="rounded-pill border-2 border-line text-ink font-bold px-4 py-2.5 text-sm text-center hover:bg-lilac">Cancel</Link>
+                <button type="button" onClick={handleDelete} disabled={isDeleting}
+                  className="rounded-pill border-2 border-destructive/30 text-destructive font-bold px-4 py-2.5 text-sm hover:bg-destructive/10 disabled:opacity-50">
+                  {isDeleting ? "Deleting..." : "Delete post"}
+                </button>
+              </div>
+            </div>
+            <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-ink mb-1">
+                    Category
+                  </label>
+                  <select
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink"
+                  >
+                    {CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-ink mb-1">
+                    Read time
+                  </label>
+                  <input
+                    type="text"
+                    value={readTime}
+                    onChange={(e) => setReadTime(e.target.value)}
+                    className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+                    maxLength={50}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-ink mb-1">
+                  Featured image URL (optional)
+                </label>
+                <input
+                  type="text"
+                  value={image}
+                  onChange={(e) => setImage(e.target.value)}
+                  className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+                  maxLength={500}
+                />
+              </div>
+            </div>
+          </aside>
         </div>
       </form>
     </div>

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Editor } from "@tinymce/tinymce-react";
 
 interface RichTextEditorProps {
@@ -11,17 +11,19 @@ interface RichTextEditorProps {
   height?: number;
 }
 
+const subscribeToClient = () => () => {};
+
 export default function RichTextEditor({
   value,
   onChange,
   placeholder,
   height = 500,
 }: RichTextEditorProps) {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const isMounted = useSyncExternalStore(
+    subscribeToClient,
+    () => true,
+    () => false,
+  );
 
   if (!isMounted) {
     return (
@@ -39,7 +41,7 @@ export default function RichTextEditor({
   return (
     <div className="rounded-card border-2 border-line bg-surface overflow-hidden">
       <Editor
-        apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
+        apiKey="38mc0utpa0fu4hfzhpulrhay26hchg3pplckj27imj9oam2p"
         value={value}
         onEditorChange={onChange}
         init={{
