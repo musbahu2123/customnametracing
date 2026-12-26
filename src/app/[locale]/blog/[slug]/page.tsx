@@ -9,6 +9,8 @@ import {
 } from "@/lib/blogPosts";
 import { processContent } from "@/lib/blogToc";
 import BlogSponsoredLinks from "@/components/BlogSponsoredLinks";
+import BlogScrollSpy from "@/components/BlogScrollSpy";
+import { blogArtworkUrl } from "@/lib/blogArtwork";
 
 export const instant = false;
 
@@ -47,7 +49,7 @@ export async function generateMetadata({
       siteName: "Custom Name Tracing",
       type: "article",
       publishedTime: post.publishedAt ?? undefined,
-      images: post.image ? [{ url: post.image }] : undefined,
+      images: [{ url: post.image || `${SITE_URL}${blogArtworkUrl(post.slug, "png")}` }],
     },
   };
 }
@@ -86,7 +88,7 @@ export default async function BlogPostPage({
     "@type": "Article",
     headline: post.title,
     description: post.description,
-    image: post.image || undefined,
+    image: post.image || `${SITE_URL}${blogArtworkUrl(post.slug, "png")}`,
     datePublished: post.publishedAt ?? post.createdAt,
     dateModified: post.publishedAt ?? post.createdAt,
     author: {
@@ -148,29 +150,7 @@ export default async function BlogPostPage({
           {/* Sidebar: table of contents + sponsored tools */}
           <aside className="order-2 lg:order-1">
             <div className="space-y-6 lg:sticky lg:top-24">
-              {toc.length > 0 && (
-                <div className="hidden lg:block">
-                  <p className="mb-4 text-xs font-bold uppercase tracking-wide text-ink-soft">
-                    On this page
-                  </p>
-                  <nav aria-label="Table of contents">
-                    <ul className="space-y-2 border-l border-line pl-4 text-sm font-semibold text-ink-soft">
-                      {toc.map((item) => (
-                        <li key={item.id}>
-                          <a
-                            href={`#${item.id}`}
-                            className={`block py-0.5 hover:text-violet transition-colors ${
-                              item.level === 3 ? "pl-3 text-xs" : ""
-                            }`}
-                          >
-                            {item.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-              )}
+              {toc.length > 0 && <BlogScrollSpy toc={toc} />}
               <BlogSponsoredLinks locale={locale} />
             </div>
           </aside>
@@ -211,17 +191,15 @@ export default async function BlogPostPage({
               )}
             </div>
 
-            {post.image && (
-              <div className="rounded-card overflow-hidden border-2 border-line mt-8">
+            <div className="rounded-card overflow-hidden border-2 border-line mt-8">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={post.image}
+                  src={post.image || blogArtworkUrl(post.slug)}
                   alt=""
                   className="w-full h-auto"
                   loading="eager"
                 />
-              </div>
-            )}
+            </div>
 
             {/*
               Content is rendered from the admin TinyMCE editor and comes only

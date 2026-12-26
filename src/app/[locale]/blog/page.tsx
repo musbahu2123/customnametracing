@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import Link from "next/link";
 import ToolGrid from "@/components/ToolGrid";
+import { blogArtworkUrl } from "@/lib/blogArtwork";
 import {
   getPublishedBlogPosts,
   type BlogPostListItem,
@@ -69,17 +70,15 @@ function PostCard({
       href={href}
       className="group block rounded-card border-2 border-line bg-surface overflow-hidden hover:border-violet hover:shadow-sm transition-colors"
     >
-      {post.image && (
-        <div className="aspect-[16/9] bg-lilac overflow-hidden">
+      <div className="aspect-[16/9] bg-lilac overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={post.image}
+            src={post.image || blogArtworkUrl(post.slug)}
             alt=""
             className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
             loading="lazy"
           />
-        </div>
-      )}
+      </div>
       <div className="p-5">
         <div className="flex items-center gap-2 mb-2">
           <span className="text-xs font-semibold text-violet bg-lilac rounded-full px-2 py-0.5">

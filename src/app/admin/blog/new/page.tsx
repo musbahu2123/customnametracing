@@ -149,6 +149,61 @@ export default function NewBlogPostPage() {
             </p>
           </div>
 
+        </div>
+
+        <div className="rounded-card border-2 border-line bg-surface p-5">
+          <label className="block text-xs font-bold text-ink mb-2">
+            Content
+          </label>
+          <RichTextEditor value={content} onChange={setContent} height={500} />
+        </div>
+
+        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
+          <h3 className="font-heading text-sm font-bold text-ink">
+            SEO (optional)
+          </h3>
+          <div>
+            <label className="block text-xs font-bold text-ink mb-1">
+              Meta title
+            </label>
+            <input
+              type="text"
+              value={metaTitle}
+              onChange={(e) => setMetaTitle(e.target.value)}
+              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+              placeholder="Defaults to post title"
+              maxLength={200}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-ink mb-1">
+              Meta description
+            </label>
+            <textarea
+              value={metaDescription}
+              onChange={(e) => setMetaDescription(e.target.value)}
+              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
+              placeholder="Defaults to post description"
+              maxLength={500}
+              rows={2}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-ink mb-1">
+              Focus keyword
+            </label>
+            <input
+              type="text"
+              value={focusKeyword}
+              onChange={(e) => setFocusKeyword(e.target.value)}
+              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
+              placeholder="how to teach a child to write their name"
+              maxLength={100}
+            />
+          </div>
+        </div>
+
+        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
           <div>
             <label className="block text-xs font-bold text-ink mb-1">
               Description
@@ -210,58 +265,6 @@ export default function NewBlogPostPage() {
               className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
               placeholder="/images/blog/your-image.jpg or https://..."
               maxLength={500}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5">
-          <label className="block text-xs font-bold text-ink mb-2">
-            Content
-          </label>
-          <RichTextEditor value={content} onChange={setContent} height={500} />
-        </div>
-
-        <div className="rounded-card border-2 border-line bg-surface p-5 space-y-4">
-          <h3 className="font-heading text-sm font-bold text-ink">
-            SEO (optional)
-          </h3>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Meta title
-            </label>
-            <input
-              type="text"
-              value={metaTitle}
-              onChange={(e) => setMetaTitle(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              placeholder="Defaults to post title"
-              maxLength={200}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Meta description
-            </label>
-            <textarea
-              value={metaDescription}
-              onChange={(e) => setMetaDescription(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet resize-y"
-              placeholder="Defaults to post description"
-              maxLength={500}
-              rows={2}
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-ink mb-1">
-              Focus keyword
-            </label>
-            <input
-              type="text"
-              value={focusKeyword}
-              onChange={(e) => setFocusKeyword(e.target.value)}
-              className="w-full rounded-lg border-2 border-line px-3 py-2 text-sm text-ink focus:outline-none focus:border-violet"
-              placeholder="how to teach a child to write their name"
-              maxLength={100}
             />
           </div>
         </div>
