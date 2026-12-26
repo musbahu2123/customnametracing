@@ -39,7 +39,7 @@ export default function TracingGenerator({
   defaultStyle = "print",
   defaultInk = "dotted",
   defaultLineStyle = "standard",
-  defaultRows = 6,
+  defaultRows = 1,
   defaultPaper = "Letter",
   defaultFontSize = "medium",
   defaultShowGuides = true,
@@ -56,13 +56,11 @@ export default function TracingGenerator({
   const [lineStyle, setLineStyle] = useState<LineStyle>(defaultLineStyle);
   const [rows, setRows] = useState(defaultRows);
   const [referenceRows, setReferenceRows] = useState(1);
-  const [blankRows, setBlankRows] = useState(1);
+  const [blankRows, setBlankRows] = useState(0);
   const [paper, setPaper] = useState<"A4" | "Letter">(defaultPaper);
   const [fontSize, setFontSize] = useState<FontSize>(defaultFontSize);
   const [showGuides, setShowGuides] = useState(defaultShowGuides);
-  const [columns, setColumns] = useState(
-    mode === "letters" || mode === "numbers" ? 3 : 1,
-  );
+  const [columns, setColumns] = useState(0); // 0 = auto
   const [repeat, setRepeat] = useState(1);
   const [letterCase, setLetterCase] = useState<LetterCase>("upper");
   const [level, setLevel] = useState<"beginner" | "kindergarten" | "independent">(
@@ -144,7 +142,7 @@ export default function TracingGenerator({
       watermark,
       fontSize,
       showGuides,
-      columns,
+      columns: columns > 0 ? columns : undefined,
       repeat,
       letterCase,
       locale,
@@ -218,7 +216,7 @@ export default function TracingGenerator({
   const aspectRatio = paper === "A4" ? "210 / 297" : "8.5 / 11";
 
   return (
-    <div className="grid md:grid-cols-[2fr_3fr] gap-6 items-start">
+    <div className="grid md:grid-cols-[2fr_3fr] gap-6 items-start -mx-2 sm:mx-0">
       <div className="space-y-3">
         <div>
           <label
@@ -364,11 +362,11 @@ export default function TracingGenerator({
             <input
               id="rows-input"
               type="number"
-              min={3}
-              max={12}
+              min={0}
+              max={40}
               value={rows}
               onChange={(e) =>
-                setRows(Math.max(3, Math.min(12, Number(e.target.value) || 6)))
+                setRows(Math.max(0, Math.min(40, Number(e.target.value) || 0)))
               }
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
             />
@@ -384,11 +382,11 @@ export default function TracingGenerator({
               id="ref-input"
               type="number"
               min={0}
-              max={rows}
+              max={40}
               value={referenceRows}
               onChange={(e) =>
                 setReferenceRows(
-                  Math.max(0, Math.min(rows, Number(e.target.value) || 0)),
+                  Math.max(0, Math.min(40, Number(e.target.value) || 0)),
                 )
               }
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
@@ -405,11 +403,11 @@ export default function TracingGenerator({
               id="blank-input"
               type="number"
               min={0}
-              max={rows}
+              max={40}
               value={blankRows}
               onChange={(e) =>
                 setBlankRows(
-                  Math.max(0, Math.min(rows, Number(e.target.value) || 0)),
+                  Math.max(0, Math.min(40, Number(e.target.value) || 0)),
                 )
               }
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
@@ -428,15 +426,16 @@ export default function TracingGenerator({
             <input
               id="columns-input"
               type="number"
-              min={1}
-              max={6}
+              min={0}
+              max={13}
               value={columns}
               onChange={(e) =>
                 setColumns(
-                  Math.max(1, Math.min(6, Number(e.target.value) || 1)),
+                  Math.max(0, Math.min(13, Number(e.target.value) || 0)),
                 )
               }
               className="w-full rounded-lg border-2 border-line px-2 py-1.5 text-sm text-ink"
+              title="0 = auto"
             />
           </div>
         )}

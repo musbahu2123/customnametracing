@@ -37,9 +37,9 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
         <Link
           href={`/${locale}`}
-          className="flex items-center gap-2 font-heading font-extrabold text-ink text-lg shrink-0"
+          className="flex items-center gap-2 font-heading font-extrabold text-ink text-sm sm:text-lg shrink min-w-0"
         >
-          <svg viewBox="0 0 32 32" className="w-7 h-7" aria-hidden="true">
+          <svg viewBox="0 0 32 32" className="w-7 h-7 shrink-0" aria-hidden="true">
             <rect width="32" height="32" rx="7" fill="#0d9488" />
             <text
               x="16"
@@ -53,7 +53,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
               N
             </text>
           </svg>
-          <span className="hidden sm:inline">Custom Name Tracing</span>
+          <span className="inline max-w-[55vw] truncate">Custom Name Tracing</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -83,11 +83,11 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="md:hidden p-2 rounded-lg text-ink hover:bg-lilac"
+          className="md:hidden p-2 rounded-lg text-ink hover:bg-lilac shrink-0"
           aria-label="Toggle menu"
           aria-expanded={open}
         >
-          {open ? <Menu className="w-5 h-5" /> : <X className="w-5 h-5" />}
+          {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
