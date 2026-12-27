@@ -41,7 +41,7 @@ export default function RichTextEditor({
   return (
     <div className="rounded-card border-2 border-line bg-surface overflow-hidden">
       <Editor
-        apiKey="38mc0utpa0fu4hfzhpulrhay26hchg3pplckj27imj9oam2p"
+        apiKey="gulohv4h7568sbcidqfqzxdydyrkfpuopf5ut3j014mibten"
         value={value}
         onEditorChange={onChange}
         init={{
