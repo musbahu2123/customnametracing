@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/cursive-name-tracing/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const content = getToolContent("cursive-name-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/cursive-name-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "cursive-name-tracing")}`;
 
   return {
     title: content.metaTitle,
@@ -44,7 +45,7 @@ export default async function CursiveNameTracingPage({
 }) {
   const { locale } = await params;
   const content = getToolContent("cursive-name-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/cursive-name-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "cursive-name-tracing")}`;
 
   const softwareApplication = {
     "@context": "https://schema.org",

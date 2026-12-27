@@ -1,6 +1,5 @@
 // src/app/[locale]/blog/[slug]/page.tsx
 import type { Metadata } from "next";
-import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -40,7 +39,6 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates(`blog/${post.slug}`),
     },
     openGraph: {
       title,

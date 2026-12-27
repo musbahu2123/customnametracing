@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/kindergarten-name-tracing/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const content = getToolContent("kindergarten-name-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/kindergarten-name-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "kindergarten-name-tracing")}`;
 
   return {
     title: content.metaTitle,
@@ -44,7 +45,7 @@ export default async function KindergartenNameTracingPage({
 }) {
   const { locale } = await params;
   const content = getToolContent("kindergarten-name-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/kindergarten-name-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "kindergarten-name-tracing")}`;
 
   const softwareApplication = {
     "@context": "https://schema.org",

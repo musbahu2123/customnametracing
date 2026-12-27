@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/number-tracing/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const content = getToolContent("number-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/number-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "number-tracing")}`;
 
   return {
     title: content.metaTitle,
@@ -44,7 +45,7 @@ export default async function NumberTracingPage({
 }) {
   const { locale } = await params;
   const content = getToolContent("number-tracing", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/number-tracing`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "number-tracing")}`;
 
   const softwareApplication = {
     "@context": "https://schema.org",

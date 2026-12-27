@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/name-tracing-with-lines/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const content = getToolContent("name-tracing-with-lines", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/name-tracing-with-lines`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "name-tracing-with-lines")}`;
 
   return {
     title: content.metaTitle,
@@ -44,7 +45,7 @@ export default async function NameTracingWithLinesPage({
 }) {
   const { locale } = await params;
   const content = getToolContent("name-tracing-with-lines", locale);
-  const canonicalUrl = `${SITE_URL}/${locale}/name-tracing-with-lines`;
+  const canonicalUrl = `${SITE_URL}${toolPath(locale, "name-tracing-with-lines")}`;
 
   const softwareApplication = {
     "@context": "https://schema.org",

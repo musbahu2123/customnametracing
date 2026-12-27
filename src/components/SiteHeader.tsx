@@ -1,6 +1,7 @@
 // src/components/SiteHeader.tsx
 "use client";
 
+import { toolPath } from "@/lib/toolSlugs";
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,7 +28,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
 
   const isActive = (path: string) => {
-    const full = `/${locale}${path}`;
+    const full = path === "/blog" ? "/en/blog" : path ? toolPath(locale, path.slice(1)) : `/${locale}`;
     if (path === "") return pathname === full;
     return pathname === full || pathname.startsWith(`${full}/`);
   };
@@ -62,7 +63,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             return (
               <Link
                 key={item.key}
-                href={`/${locale}${item.path}`}
+                href={item.path === "/blog" ? "/en/blog" : item.path ? toolPath(locale, item.path.slice(1)) : `/${locale}`}
                 className={
                   "px-3 py-2 rounded-lg text-sm font-semibold transition-colors " +
                   (active
@@ -98,7 +99,7 @@ export default function SiteHeader({ locale }: SiteHeaderProps) {
             return (
               <Link
                 key={item.key}
-                href={`/${locale}${item.path}`}
+                href={`/${item.path === "/blog" ? "en" : locale}${item.path}`}
                 onClick={() => setOpen(false)}
                 className={
                   "block px-3 py-2 rounded-lg text-sm font-semibold " +

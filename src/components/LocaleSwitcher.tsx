@@ -4,6 +4,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { track } from "@/lib/analytics";
+import { findToolSlug, toolPath } from "@/lib/toolSlugs";
 
 const LOCALES = [
   { code: "en", label: "English" },
@@ -22,8 +23,9 @@ export default function LocaleSwitcher() {
 
     // Path format is /<locale>/<rest> or /<locale>. Replace segment 1.
     const segments = pathname.split("/");
+    const tool = findToolSlug(currentLocale, segments[2] || "");
     segments[1] = newLocale;
-    const newPath = segments.join("/");
+    const newPath = tool ? toolPath(newLocale, tool) : segments[2] === "blog" ? `/${newLocale}` : segments.join("/");
 
     track("locale_switch", {
       metadata: { from: currentLocale, to: newLocale },

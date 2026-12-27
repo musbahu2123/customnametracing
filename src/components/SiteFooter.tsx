@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/components/SiteFooter.tsx
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -53,7 +54,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href={`/${locale}/name-tracing`}
+                  href={toolPath(locale, "name-tracing")}
                   className="text-ink-soft hover:text-violet"
                 >
                   {t("nameTracing")}
@@ -61,7 +62,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/letter-tracing`}
+                  href={toolPath(locale, "letter-tracing")}
                   className="text-ink-soft hover:text-violet"
                 >
                   {t("letterTracing")}
@@ -69,7 +70,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/number-tracing`}
+                  href={toolPath(locale, "number-tracing")}
                   className="text-ink-soft hover:text-violet"
                 >
                   {t("numberTracing")}
@@ -85,7 +86,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href={`/${locale}/blog`}
+                  href="/en/blog"
                   className="text-ink-soft hover:text-violet"
                 >
                   {t("blog")}

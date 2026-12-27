@@ -1,6 +1,7 @@
 // src/components/ToolGrid.tsx
 import Link from "next/link";
 import { getToolCards } from "@/lib/toolContent";
+import { toolPath } from "@/lib/toolSlugs";
 
 interface ToolGridProps {
   current?: string;
@@ -20,7 +21,7 @@ export default function ToolGrid({
       {items.map((tool) => (
         <Link
           key={tool.slug}
-          href={`/${locale}/${tool.slug}`}
+          href={toolPath(locale, tool.slug)}
           className="group rounded-card border-2 border-line bg-surface p-5 hover:border-violet hover:shadow-sm transition-colors"
         >
           <h3 className="font-heading text-lg font-bold text-ink mb-1 group-hover:text-violet transition-colors">

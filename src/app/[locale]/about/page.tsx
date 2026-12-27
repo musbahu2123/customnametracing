@@ -1,3 +1,4 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/about/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -162,13 +163,13 @@ export default async function AboutPage({
           </p>
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             <Link
-              href={`/${locale}/name-tracing`}
+              href={toolPath(locale, "name-tracing")}
               className="inline-flex items-center gap-2 rounded-pill bg-violet text-white font-bold px-6 py-3 hover:bg-violet-hover transition-colors"
             >
               {content.ctaPrimary} <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              href={`/${locale}/letter-tracing`}
+              href={toolPath(locale, "letter-tracing")}
               className="inline-flex items-center gap-2 rounded-pill border-2 border-line bg-surface text-ink font-bold px-6 py-3 hover:border-violet transition-colors"
             >
               {content.ctaSecondary}
@@ -208,7 +209,7 @@ export default async function AboutPage({
               return (
                 <Link
                   key={tool.slug}
-                  href={`/${locale}/${tool.slug}`}
+                  href={toolPath(locale, tool.slug)}
                   className="group rounded-card border-2 border-line bg-surface p-5 hover:border-violet hover:shadow-sm transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-lilac flex items-center justify-center mb-3">
@@ -366,7 +367,7 @@ export default async function AboutPage({
             {content.ctaSubtitle}
           </p>
           <Link
-            href={`/${locale}/name-tracing`}
+            href={toolPath(locale, "name-tracing")}
             className="inline-flex items-center gap-2 rounded-pill bg-violet text-white font-bold px-8 py-3.5 hover:bg-violet-hover transition-colors"
           >
             {content.ctaButton} <ArrowRight className="w-4 h-4" />

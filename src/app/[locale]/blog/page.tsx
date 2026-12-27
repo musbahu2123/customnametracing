@@ -1,6 +1,6 @@
+import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/blog/page.tsx
 import type { Metadata } from "next";
-import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import Link from "next/link";
 import ToolGrid from "@/components/ToolGrid";
 import { blogArtworkUrl } from "@/lib/blogArtwork";
@@ -30,7 +30,6 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates("blog"),
     },
     openGraph: {
       title,
@@ -178,7 +177,7 @@ export default async function BlogIndexPage({
                 soon.
               </p>
               <Link
-                href={`/${locale}/name-tracing`}
+                href={toolPath(locale, "name-tracing")}
                 className="inline-block rounded-pill bg-violet text-white font-bold px-6 py-2.5 hover:bg-violet-hover transition-colors"
               >
                 Try the name tracing generator

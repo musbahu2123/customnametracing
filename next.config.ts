@@ -1,6 +1,7 @@
 // next.config.ts
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { toolSlugs } from "./src/lib/toolSlugs";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -52,12 +53,41 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...Object.entries(toolSlugs).flatMap(([slug, translations]) =>
+        Object.entries(translations).map(([locale, localized]) => ({
+          source: `/${locale}/${slug}`,
+          destination: `/${locale}/${localized}`,
+          permanent: true,
+        })),
+      ),
+      ...["pt", "es", "de"].flatMap((locale) => [
+        {
+          source: `/${locale}/blog`,
+          destination: "/en/blog",
+          permanent: true,
+        },
+        {
+          source: `/${locale}/blog/:slug`,
+          destination: "/en/blog/:slug",
+          permanent: true,
+        },
+      ]),
       {
         source: "/",
         destination: "/en",
         permanent: true,
       },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: Object.entries(toolSlugs).flatMap(([slug, translations]) =>
+        Object.entries(translations).map(([locale, localized]) => ({
+          source: `/${locale}/${localized}`,
+          destination: `/${locale}/${slug}`,
+        })),
+      ),
+    };
   },
   async headers() {
     return [
