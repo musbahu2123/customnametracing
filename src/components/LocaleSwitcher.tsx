@@ -25,7 +25,7 @@ export default function LocaleSwitcher() {
     const segments = pathname.split("/");
     const tool = findToolSlug(currentLocale, segments[2] || "");
     segments[1] = newLocale;
-    const newPath = tool ? toolPath(newLocale, tool) : segments[2] === "blog" ? `/${newLocale}` : segments.join("/");
+    const newPath = segments[2] === "terms" ? "/en/terms" : tool ? toolPath(newLocale, tool) : segments[2] === "blog" ? `/${newLocale}` : segments.join("/");
 
     track("locale_switch", {
       metadata: { from: currentLocale, to: newLocale },

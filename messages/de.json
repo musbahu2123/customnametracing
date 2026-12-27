@@ -1,4 +1,14 @@
 {
+  "emailCapture": {
+    "title": "Neuigkeiten zu kostenlosen Arbeitsblättern",
+    "description": "Wir erstellen neue kostenlose Arbeitsblätter und Werkzeuge. Hinterlasse deine E-Mail-Adresse und wir benachrichtigen dich, sobald sie bereitstehen.",
+    "notify": "Benachrichtigen",
+    "sending": "Wird gesendet...",
+    "success": "Danke! Wir schreiben dir, sobald es fertig ist.",
+    "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "placeholder": "deine@email.de",
+    "emailLabel": "E-Mail-Adresse"
+  },
   "site": {
     "name": "Custom Name Tracing",
     "tagline": "Kostenlose ausdruckbare Namensschreib-Arbeitsblätter",

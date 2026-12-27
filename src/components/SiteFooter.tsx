@@ -118,7 +118,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/terms`}
+                  href="/en/terms"
                   className="text-ink-soft hover:text-violet"
                 >
                   {tf("terms")}

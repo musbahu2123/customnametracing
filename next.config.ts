@@ -62,6 +62,11 @@ const nextConfig: NextConfig = {
       ),
       ...["pt", "es", "de"].flatMap((locale) => [
         {
+          source: `/${locale}/terms`,
+          destination: "/en/terms",
+          permanent: true,
+        },
+        {
           source: `/${locale}/blog`,
           destination: "/en/blog",
           permanent: true,

@@ -1,4 +1,14 @@
 {
+  "emailCapture": {
+    "title": "Novidades de folhas de exercícios gratuitas",
+    "description": "Estamos criando novas folhas de exercícios e ferramentas gratuitas. Deixe seu e-mail e avisaremos quando estiverem prontas.",
+    "notify": "Avise-me",
+    "sending": "Enviando...",
+    "success": "Obrigado! Enviaremos um e-mail quando estiver pronto.",
+    "error": "Algo deu errado. Tente novamente.",
+    "placeholder": "seu@email.com",
+    "emailLabel": "Endereço de e-mail"
+  },
   "site": {
     "name": "Custom Name Tracing",
     "tagline": "Folhas de caligrafia com nomes para imprimir grátis",

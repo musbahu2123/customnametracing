@@ -1,4 +1,14 @@
 {
+  "emailCapture": {
+    "title": "Free worksheet updates",
+    "description": "We're building new free worksheets and tools. Leave your email and we'll let you know when they're ready.",
+    "notify": "Notify me",
+    "sending": "Sending...",
+    "success": "Thanks! We'll email you when it's ready.",
+    "error": "Something went wrong. Please try again.",
+    "placeholder": "you@email.com",
+    "emailLabel": "Email address"
+  },
   "site": {
     "name": "Custom Name Tracing",
     "tagline": "Free printable name tracing worksheets",

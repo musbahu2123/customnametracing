@@ -1,4 +1,14 @@
 {
+  "emailCapture": {
+    "title": "Novedades de fichas gratuitas",
+    "description": "Estamos creando nuevas fichas y herramientas gratuitas. Déjanos tu correo y te avisaremos cuando estén listas.",
+    "notify": "Avísame",
+    "sending": "Enviando...",
+    "success": "¡Gracias! Te enviaremos un correo cuando esté listo.",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "placeholder": "tu@email.com",
+    "emailLabel": "Correo electrónico"
+  },
   "site": {
     "name": "Custom Name Tracing",
     "tagline": "Hojas de caligrafía con nombres para imprimir gratis",

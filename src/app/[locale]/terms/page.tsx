@@ -1,6 +1,5 @@
 // src/app/[locale]/terms/page.tsx
 import type { Metadata } from "next";
-import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import Link from "next/link";
 
 export const instant = false;
@@ -13,8 +12,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const canonicalUrl = `${SITE_URL}/${locale}/terms`;
+  await params;
+  const canonicalUrl = `${SITE_URL}/en/terms`;
   const title = "Terms of Service - Custom Name Tracing";
   const description =
     "Terms of Service for Custom Name Tracing. Free to use for personal, classroom, and commercial purposes.";
@@ -24,7 +23,6 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates("terms"),
     },
     openGraph: {
       title,
