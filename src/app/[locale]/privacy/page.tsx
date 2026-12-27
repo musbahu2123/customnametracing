@@ -1,6 +1,5 @@
 // src/app/[locale]/privacy/page.tsx
 import type { Metadata } from "next";
-import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import Link from "next/link";
 
 export const instant = false;
@@ -13,8 +12,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const canonicalUrl = `${SITE_URL}/${locale}/privacy`;
+  await params;
+  const canonicalUrl = `${SITE_URL}/en/privacy`;
   const title = "Privacy Policy - Custom Name Tracing";
   const description =
     "How Custom Name Tracing handles data. We do not store the names you type. No accounts, no selling data.";
@@ -24,7 +23,6 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates("privacy"),
     },
     openGraph: {
       title,

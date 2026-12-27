@@ -94,7 +94,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/about`}
+                  href="/en/about"
                   className="text-ink-soft hover:text-violet"
                 >
                   {t("about")}
@@ -110,7 +110,7 @@ export default async function SiteFooter({ locale }: SiteFooterProps) {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href={`/${locale}/privacy`}
+                  href="/en/privacy"
                   className="text-ink-soft hover:text-violet"
                 >
                   {tf("privacy")}

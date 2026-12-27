@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
         })),
       ),
       ...["pt", "es", "de"].flatMap((locale) => [
+        ...["about", "privacy"].map((page) => ({
+          source: `/${locale}/${page}`,
+          destination: `/en/${page}`,
+          permanent: true,
+        })),
         {
           source: `/${locale}/terms`,
           destination: "/en/terms",

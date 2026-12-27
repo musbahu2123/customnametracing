@@ -2,7 +2,6 @@ import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/about/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getLanguageAlternates } from "@/lib/i18n-helpers";
 import { getAboutContent, getToolCards } from "@/lib/toolContent";
 import {
   ArrowRight,
@@ -60,27 +59,30 @@ const directoryBadgesRow1: DirectoryBadge[] = [
   { name: "Toolpilot", url: "https://www.toolpilot.ai", src: "/images/toolpilot-badge-b.png", alt: "Listed on Toolpilot.ai", width: 140, height: 48 },
   { name: "Uno Directory", url: "https://uno.directory", src: "https://uno.directory/uno-directory.svg", alt: "Listed on Uno Directory", width: 140, height: 35 },
   { name: "YoDirectory", url: "https://yo.directory", src: null, badgeText: "Yo.Directory" },
-  { name: "Startuups", url: "https://startuups.com", src: "https://startuups.com/images/badges/startuupscom.badge.svg", alt: "Featured on startuups", width: 150, height: 54 },
   { name: "ShowMySites", url: "https://www.showmysites.com", src: null, badgeText: "ShowMySites" },
   { name: "Fazier", url: "https://fazier.com/launches/", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light", alt: "Fazier badge", width: 120, height: 48 },
-  { name: "NavFolders", url: "https://navfolders.com", src: "https://navfolders.com/badge/nav_light.svg", alt: "NavFolders", width: 200, height: 54 },
-  { name: "DailyPings", url: "https://dailypings.com", src: "https://dailypings.com/badge.svg", alt: "Featured on DailyPings", width: 179, height: 32 },
+  { name: "DailyPings", url: "https://dailypings.com/p/print-a-tracing-worksheet-for-any-name-in-seconds", src: "https://dailypings.com/badge.svg", alt: "Featured on DailyPings", width: 179, height: 32 },
 ];
 
 const directoryBadgesRow2: DirectoryBadge[] = [
   { name: "Submit AI Tools", url: "https://submitaitools.org", src: "https://submitaitools.org/static_submitaitools/images/submitaitools.png", alt: "ResumeTailorApp | submitaitools.org", width: 200, height: 60 },
   { name: "DANG.ai", url: "https://dang.ai", src: "https://assets.dang.ai/badges/dang-verified-light.png", alt: "Verified on DANG!", width: 260, height: 94 },
-  { name: "Findly.tools", url: "https://findly.tools", src: "https://findly.tools/badges/findly-tools-badge-light.svg", alt: "Featured on Findly.tools", width: 175, height: 55 },
   { name: "FreeAI", url: "https://www.freeai.run", src: "https://www.freeai.run/badge/badge_light.svg", alt: "Featured on FreeAI", width: 200, height: 54 },
   { name: "CodeMarket", url: "https://code.market", src: "https://code.market/assets/manage-product/featured-logo-bright.svg", alt: "ai tools code.market", width: 200, height: 54 },
-  { name: "NavFolders", url: "https://navfolders.com", src: "https://navfolders.com/badge/nav_light.svg", alt: "NavFolders", width: 200, height: 54 },
   { name: "FreeAI", url: "https://www.freeai.run", src: "https://www.freeai.run/badge/badge_light.svg", alt: "Featured on FreeAI", width: 200, height: 54 },
   { name: "DaysLaunch", url: "https://dayslaunch.com", src: "https://dayslaunch.com/badages-awards.svg", alt: "Featured on Days Launch", width: 200, height: 54 },
-  { name: "Fazier", url: "https://fazier.com", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light", alt: "Fazier badge", width: 120, height: 48 },
   { name: "DiscoverLaunches", url: "https://discoverlaunches.com", src: "https://discoverlaunches.com/badge/ai-resume-builder-ats-resume-tailor-cover-letter.svg", alt: "Featured on DiscoverLaunches", width: 212, height: 48 },
 ];
 
 function renderDirectoryBadge(badge: DirectoryBadge, index: number) {
+  if (badge.name === "DailyPings") {
+    return (
+      <a key={index} href={badge.url} target="_blank" rel="noopener" title="Featured on DailyPings">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={badge.src || undefined} alt={badge.alt} width={179} height={32} />
+      </a>
+    );
+  }
   return (
     <a
       key={index}
@@ -113,16 +115,15 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
+  await params;
   const content = getAboutContent("en");
-  const canonicalUrl = `${SITE_URL}/${locale}/about`;
+  const canonicalUrl = `${SITE_URL}/en/about`;
 
   return {
     title: content.heroTitle,
     description: content.heroSubtitle,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates("about"),
     },
     openGraph: {
       title: content.heroTitle,

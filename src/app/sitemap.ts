@@ -9,8 +9,6 @@ const SITE_URL =
 
 const STATIC_PAGE_PATHS = [
   "",
-  "/about",
-  "/privacy",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -35,11 +33,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   }
 
-  entries.push({
-    url: `${SITE_URL}/en/terms`,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  });
+  for (const path of ["/about", "/privacy", "/terms"]) {
+    entries.push({
+      url: `${SITE_URL}/en${path}`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    });
+  }
   entries.push({
     url: `${SITE_URL}/en/blog`,
     changeFrequency: "monthly",
