@@ -44,65 +44,11 @@ export default async function HomePage({
   const t = await getTranslations({ locale, namespace: "hero" });
   const tBadges = await getTranslations({ locale, namespace: "badges" });
   const tFaq = await getTranslations({ locale, namespace: "faq" });
-  const tMeta = await getTranslations({ locale, namespace: "meta" });
 
   const faqs = tFaq.raw("items") as { q: string; a: string }[];
 
-  const softwareApplication = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Custom Name Tracing",
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    url: `${SITE_URL}/${locale}`,
-    description: tMeta("description"),
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-  };
-
-  const faqPage = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
-  };
-
-  const breadcrumbList = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${SITE_URL}/${locale}`,
-      },
-    ],
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplication) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}
-      />
 
       <section className="py-12 md:py-16 bg-paper">
         <div className="max-w-5xl mx-auto px-4">

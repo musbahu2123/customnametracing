@@ -47,27 +47,6 @@ export default async function NameTracingWithLinesPage({
   const content = getToolContent("name-tracing-with-lines", locale);
   const canonicalUrl = `${SITE_URL}${toolPath(locale, "name-tracing-with-lines")}`;
 
-  const softwareApplication = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: content.h1,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    url: canonicalUrl,
-    description: content.metaDescription,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  };
-
-  const faqPage = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: content.faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   const breadcrumbList = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -79,14 +58,6 @@ export default async function NameTracingWithLinesPage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareApplication) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPage) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbList) }}

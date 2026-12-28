@@ -56,7 +56,7 @@ interface DirectoryBadge {
 const directoryBadgesRow1: DirectoryBadge[] = [
 
   { name: "TopFreeAITools", url: "https://topfreeaitools.com/ai/resumetailorapp", src: "https://ff65dcf08ebd5eb1c022b44dd88016ac.cdn.bubble.io/f1724746116087x632750678197528400/badge%20white.png", alt: "TopFreeAITools Badge", width: 153, height: 36 },
-  { name: "Toolpilot", url: "https://www.toolpilot.ai", src: "/images/toolpilot-badge-b.png", alt: "Listed on Toolpilot.ai", width: 140, height: 48 },
+  { name: "Toolpilot", url: "https://www.toolpilot.ai", src: null, alt: "Listed on Toolpilot.ai", badgeText: "Toolpilot" },
   { name: "Uno Directory", url: "https://uno.directory", src: "https://uno.directory/uno-directory.svg", alt: "Listed on Uno Directory", width: 140, height: 35 },
   { name: "YoDirectory", url: "https://yo.directory", src: null, badgeText: "Yo.Directory" },
   { name: "ShowMySites", url: "https://www.showmysites.com", src: null, badgeText: "ShowMySites" },

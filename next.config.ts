@@ -54,11 +54,18 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       ...Object.entries(toolSlugs).flatMap(([slug, translations]) =>
-        Object.entries(translations).map(([locale, localized]) => ({
-          source: `/${locale}/${slug}`,
-          destination: `/${locale}/${localized}`,
-          permanent: true,
-        })),
+        [
+          { source: `/${slug}`, destination: `/en/${slug}`, permanent: true },
+          ...Object.entries(translations).flatMap(([locale, localized]) => [
+            { source: `/${locale}/${slug}`, destination: `/${locale}/${localized}`, permanent: true },
+            { source: `/${localized}`, destination: `/${locale}/${localized}`, permanent: true },
+            ...["en", "pt", "es", "de"].filter((other) => other !== locale).map((other) => ({
+              source: `/${other}/${localized}`,
+              destination: `/${other}/${translations[other] || slug}`,
+              permanent: true,
+            })),
+          ]),
+        ],
       ),
       ...["pt", "es", "de"].flatMap((locale) => [
         ...["about", "privacy"].map((page) => ({
