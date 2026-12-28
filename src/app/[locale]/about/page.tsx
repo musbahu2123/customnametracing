@@ -62,6 +62,35 @@ const directoryBadgesRow1: DirectoryBadge[] = [
   { name: "ShowMySites", url: "https://www.showmysites.com", src: null, badgeText: "ShowMySites" },
   { name: "Fazier", url: "https://fazier.com/launches/", src: "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light", alt: "Fazier badge", width: 120, height: 48 },
   { name: "DailyPings", url: "https://dailypings.com/p/print-a-tracing-worksheet-for-any-name-in-seconds", src: "https://dailypings.com/badge.svg", alt: "Featured on DailyPings", width: 179, height: 32 },
+  { name: "AI Directories", url: "https://www.aidirectori.es", src: "https://cdn.aidirectori.es/ai-tools/badges/dark-mode.png", alt: "Listed on AI Directories", width: 140, height: 48, },
+  { name: "Startuups", url: "https://startuups.com/projects/embed-bot", src: "https://startuups.com/images/badges/startuupscom.badge.svg", alt: "Featured on startuups", width: 150, height: 54, },
+  { name: "NewTool.site", url: "https://newtool.site/item/embedbot", src: "https://newtool.site/badges/newtool-light.svg", alt: "Featured on NewTool.site", width: 140, height: 48, },
+  { name: "Million Dot Homepage", url: "https://milliondothomepage.com", src: "https://milliondothomepage.com/assets/images/badge.png", alt: "Million Dot Homepage", width: 140, height: 48, },
+  { name: "Power Up Tools", url: "https://poweruptools.com", src: "https://poweruptools.com/assets/images/badge.png", alt: "Power Up Tools", width: 140, height: 48, },
+  { name: "SaaS Field", url: "https://saasfield.com", src: "https://saasfield.com/assets/images/badge.png", alt: "SaaS Field", width: 140, height: 48, },
+  { name: "We Like Tools", url: "https://weliketools.com", src: "https://weliketools.com/assets/images/badge.png", alt: "We Like Tools", width: 140, height: 48, },
+  { name: "Trustiner", url: "https://trustiner.com", src: "https://trustiner.com/assets/images/badge.png", alt: "Trustiner", width: 140, height: 48, },
+  { name: "Toshi List", url: "https://toshilist.com", src: "https://toshilist.com/assets/images/badge.png", alt: "Toshi List", width: 140, height: 48, },
+  { name: "Top Trend Tools", url: "https://toptrendtools.com", src: "https://toptrendtools.com/assets/images/badge.png", alt: "Top Trend Tools", width: 140, height: 48, },
+  { name: "Tools List HQ", url: "https://toolslisthq.com", src: "https://toolslisthq.com/assets/images/badge.png", alt: "Tools List HQ", width: 140, height: 48, },
+  { name: "Tool Prism", url: "https://toolprism.com", src: "https://toolprism.com/assets/images/badge.png", alt: "Tool Prism", width: 140, height: 48, },
+  { name: "Tool Journey", url: "https://tooljourney.com", src: "https://tooljourney.com/assets/images/badge.png", alt: "Tool Journey", width: 140, height: 48, },
+  { name: "Unite List", url: "https://unitelist.com", src: "https://unitelist.com/assets/images/badge.png", alt: "Unite List", width: 140, height: 48, },
+  { name: "Tools Under Radar", url: "https://toolsunderradar.com", src: "https://toolsunderradar.com/assets/images/badge.png", alt: "Tools Under Radar", width: 140, height: 48, },
+  { name: "Tool Signal", url: "https://toolsignal.com", src: "https://toolsignal.com/assets/images/badge.png", alt: "Tool Signal", width: 140, height: 48, },
+  { name: "Tool Find Dir", url: "https://toolfinddir.com", src: "https://toolfinddir.com/assets/images/badge.png", alt: "Tool Find Dir", width: 140, height: 48, },
+  { name: "Tool Cosmos", url: "https://toolcosmos.com", src: "https://toolcosmos.com/assets/images/badge.png", alt: "Tool Cosmos", width: 140, height: 48, },
+  { name: "Tiny Tool Hub", url: "https://tinytoolhub.com", src: "https://tinytoolhub.com/assets/images/badge.png", alt: "Tiny Tool Hub", width: 140, height: 48, },
+  { name: "The Mega Tools", url: "https://themegatools.com", src: "https://themegatools.com/assets/images/badge.png", alt: "The Mega Tools", width: 140, height: 48, },
+  { name: "The Key Tools", url: "https://thekeytools.com", src: "https://thekeytools.com/assets/images/badge.png", alt: "The Key Tools", width: 140, height: 48, },
+  { name: "The Core Tools", url: "https://thecoretools.com", src: "https://thecoretools.com/assets/images/badge.png", alt: "The Core Tools", width: 140, height: 48, },
+  { name: "The App Tools", url: "https://theapptools.com", src: "https://theapptools.com/assets/images/badge.png", alt: "The App Tools", width: 140, height: 48, },
+  { name: "That App Show", url: "https://thatappshow.com", src: "https://thatappshow.com/assets/images/badge.png", alt: "That App Show", width: 140, height: 48, },
+  { name: "Super AI Boom", url: "https://superaiboom.com", src: "https://superaiboom.com/assets/images/badge.png", alt: "Super AI Boom", width: 140, height: 48, },
+  { name: "Startup Vessel", url: "https://startupvessel.com", src: "https://startupvessel.com/assets/images/badge.png", alt: "Startup Vessel", width: 140, height: 48, },
+  { name: "Startup Benchmarks", url: "https://startupbenchmarks.com", src: "https://startupbenchmarks.com/assets/images/badge.png", alt: "Startup Benchmarks", width: 140, height: 48, },
+  { name: "Startup AIdeas", url: "https://startupaideas.com", src: "https://startupaideas.com/assets/images/badge.png", alt: "Startup AIdeas", width: 140, height: 48, },
+  { name: "Stack Directory", url: "https://stackdirectory.com", src: "https://stackdirectory.com/assets/images/badge.png", alt: "Stack Directory", width: 140, height: 48, },
 ];
 
 const directoryBadgesRow2: DirectoryBadge[] = [
@@ -72,6 +101,37 @@ const directoryBadgesRow2: DirectoryBadge[] = [
   { name: "FreeAI", url: "https://www.freeai.run", src: "https://www.freeai.run/badge/badge_light.svg", alt: "Featured on FreeAI", width: 200, height: 54 },
   { name: "DaysLaunch", url: "https://dayslaunch.com", src: "https://dayslaunch.com/badages-awards.svg", alt: "Featured on Days Launch", width: 200, height: 54 },
   { name: "DiscoverLaunches", url: "https://discoverlaunches.com", src: "https://discoverlaunches.com/badge/ai-resume-builder-ats-resume-tailor-cover-letter.svg", alt: "Featured on DiscoverLaunches", width: 212, height: 48 },
+  { name: "Appa List", url: "https://appalist.com", src: "https://appalist.com/assets/images/badge.png", alt: "Appa List", width: 140, height: 48, },
+  { name: "AI Tech Viral", url: "https://aitechviral.com", src: "https://aitechviral.com/assets/images/badge.png", alt: "AI Tech Viral", width: 140, height: 48, },
+  { name: "ListMySaaS", url: "https://listmysaas.xyz/", src: "https://listmysaas.xyz/listmysaasbadgenormal.svg", alt: "Featured on ListMySaaS", width: 125, height: 44, },
+  { name: "Good AI Tools", url: "https://goodaitools.com", src: "https://goodaitools.com/assets/images/badge.png", alt: "Good AI Tools", width: 140, height: 48, },
+  { name: "ShinyLaunch", url: "https://shinylaunch.com", src: "https://shinylaunch.com/static/images/badge.png", alt: "ShinyLaunch", width: 140, height: 48, },
+  { name: "Acid Tools", url: "https://acidtools.com", src: "https://acidtools.com/assets/images/badge.png", alt: "Acid Tools", width: 140, height: 48, },
+  { name: "AI X Collection", url: "https://aixcollection.com", src: "https://aixcollection.com/assets/images/badge.png", alt: "AI X Collection", width: 140, height: 48, },
+  { name: "AI Agents Directory", url: "https://aiagentsdirectory.com/agent/embed-bot", src: "https://aiagentsdirectory.com/featured-badge.svg?v=2024", alt: "Embed-Bot - Featured on AI Agents Directory", width: 200, height: 50, },
+  { name: "Wavel", url: "https://wavel.io", src: "https://wavel.io/Wavel-embed-badge-with-light-bg.webp", alt: "Featured on Wavel", width: 140, height: 48, },
+  { name: "Source Dir", url: "https://sourcedir.com", src: "https://sourcedir.com/assets/images/badge.png", alt: "Source Dir", width: 140, height: 48, },
+  { name: "Solver Tools", url: "https://solvertools.com", src: "https://solvertools.com/assets/images/badge.png", alt: "Solver Tools", width: 140, height: 48, },
+  { name: "Software Bolt", url: "https://softwarebolt.com", src: "https://softwarebolt.com/assets/images/badge.png", alt: "Software Bolt", width: 140, height: 48, },
+  { name: "Smart Kit Hub", url: "https://smartkithub.com", src: "https://smartkithub.com/assets/images/badge.png", alt: "Smart Kit Hub", width: 140, height: 48, },
+  { name: "SaaS Wheel", url: "https://saaswheel.com", src: "https://saaswheel.com/assets/images/badge.png", alt: "SaaS Wheel", width: 140, height: 48, },
+  { name: "SaaS Tools Dir", url: "https://saastoolsdir.com", src: "https://saastoolsdir.com/assets/images/badge.png", alt: "SaaS Tools Dir", width: 140, height: 48, },
+  { name: "SaaS Roots", url: "https://saasroots.com", src: "https://saasroots.com/assets/images/badge.png", alt: "SaaS Roots", width: 140, height: 48, },
+  { name: "SaaS Hub Directory", url: "https://saashubdirectory.com", src: "https://saashubdirectory.com/assets/images/badge.png", alt: "SaaS Hub Directory", width: 140, height: 48, },
+  { name: "Product Wing", url: "https://productwing.com", src: "https://productwing.com/assets/images/badge.png", alt: "Product Wing", width: 140, height: 48, },
+  { name: "Product List Dir", url: "https://productlistdir.com", src: "https://productlistdir.com/assets/images/badge.png", alt: "Product List Dir", width: 140, height: 48, },
+  { name: "My Launch Stash", url: "https://mylaunchstash.com", src: "https://mylaunchstash.com/assets/images/badge.png", alt: "My Launch Stash", width: 140, height: 48, },
+  { name: "My Start Tools", url: "https://mystarttools.com", src: "https://mystarttools.com/assets/images/badge.png", alt: "My Start Tools", width: 140, height: 48, },
+  { name: "Launch Scroll", url: "https://launchscroll.com", src: "https://launchscroll.com/assets/images/badge.png", alt: "Launch Scroll", width: 140, height: 48, },
+  { name: "Latest AI Updates", url: "https://latestaiupdates.com", src: "https://latestaiupdates.com/assets/images/badge.png", alt: "Latest AI Updates", width: 140, height: 48, },
+  { name: "Hunt for Tools", url: "https://huntfortools.com", src: "https://huntfortools.com/assets/images/badge.png", alt: "Hunt for Tools", width: 140, height: 48, },
+  { name: "Best Tool Vault", url: "https://besttoolvault.com", src: "https://besttoolvault.com/assets/images/badge.png", alt: "Best Tool Vault", width: 140, height: 48, },
+  { name: "Beam Tools", url: "https://beamtools.com", src: "https://beamtools.com/assets/images/badge.png", alt: "Beam Tools", width: 140, height: 48, },
+  { name: "Ash List", url: "https://ashlist.com", src: "https://ashlist.com/assets/images/badge.png", alt: "Ash List", width: 140, height: 48, },
+  { name: "Appsy Tools", url: "https://appsytools.com", src: "https://appsytools.com/assets/images/badge.png", alt: "Appsy Tools", width: 140, height: 48, },
+  { name: "AI Toolz", url: "https://aitoolzs.com", src: "https://aitoolzs.com/assets/images/badge.png", alt: "AI Toolz", width: 140, height: 48, },
+  { name: "AIGC 160", url: "https://aigc160.com", src: "https://aigc160.com/assets/images/badge.png", alt: "AIGC 160", width: 140, height: 48, },
+  { name: "LaunchClash", url: "https://launchclash.com", src: "https://launchclash.com/static/images/badge.png", alt: "LaunchClash", width: 140, height: 48, },
 ];
 
 function renderDirectoryBadge(badge: DirectoryBadge, index: number) {
@@ -97,6 +157,8 @@ function renderDirectoryBadge(badge: DirectoryBadge, index: number) {
         <img
           src={badge.src}
           alt={badge.alt || badge.name}
+          width={badge.width}
+          height={badge.height}
           loading="lazy"
           className="badge-img object-contain"
         />
