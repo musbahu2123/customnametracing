@@ -53,6 +53,11 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...["/for-teachers", "/en/for-teachers"].map((source) => ({
+        source,
+        destination: "/en/printable-name-tracing",
+        permanent: true,
+      })),
       ...Object.entries(toolSlugs).flatMap(([slug, translations]) =>
         [
           { source: `/${slug}`, destination: `/en/${slug}`, permanent: true },
