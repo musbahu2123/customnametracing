@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/app/[locale]/layout.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com",
+    getSiteUrl(),
   ),
 };
 

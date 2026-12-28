@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/blog/page.tsx
 import type { Metadata } from "next";
@@ -12,7 +13,7 @@ import {
 export const instant = false;
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 export async function generateMetadata({
   params,

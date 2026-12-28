@@ -1,9 +1,10 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/lib/i18n-helpers.ts
 import { routing } from "@/i18n/routing";
 import { toolPath, toolSlugs } from "@/lib/toolSlugs";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 export function getLanguageAlternates(path: string): Record<string, string> {
   const cleanPath = path.replace(/^\/+/, "").replace(/\/+$/, "");

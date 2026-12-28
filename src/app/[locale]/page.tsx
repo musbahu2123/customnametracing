@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/app/[locale]/page.tsx
 import type { Metadata } from "next";
 import { getLanguageAlternates } from "@/lib/i18n-helpers";
@@ -5,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import TracingGenerator from "@/components/TracingGenerator";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
   export const instant = false;
 

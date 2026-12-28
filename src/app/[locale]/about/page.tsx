@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/about/page.tsx
 import type { Metadata } from "next";
@@ -27,7 +28,7 @@ import {
 export const instant = false;
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 const TOOL_ICONS: Record<string, typeof PenLine> = {
   "name-tracing": PenLine,

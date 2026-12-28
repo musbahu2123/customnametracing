@@ -1,8 +1,9 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/app/robots.ts
 import type { MetadataRoute } from "next";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 export default function robots(): MetadataRoute.Robots {
   return {

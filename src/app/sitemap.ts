@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { getPublishedBlogPosts } from "@/lib/blogPosts";
@@ -5,7 +6,7 @@ import { routing } from "@/i18n/routing";
 import { toolPath, toolSlugs } from "@/lib/toolSlugs";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 const STATIC_PAGE_PATHS = [
   "",

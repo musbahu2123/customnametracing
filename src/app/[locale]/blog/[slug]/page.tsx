@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 // src/app/[locale]/blog/[slug]/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,7 +15,7 @@ import { blogArtworkUrl } from "@/lib/blogArtwork";
 export const instant = false;
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 export async function generateMetadata({
   params,

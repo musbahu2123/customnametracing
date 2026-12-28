@@ -1,3 +1,4 @@
+import { getSiteUrl } from "@/lib/site-url";
 import { toolPath } from "@/lib/toolSlugs";
 // src/app/[locale]/letter-tracing/page.tsx
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import ToolGrid from "@/components/ToolGrid";
 export const instant = false;
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://customnametracing.com";
+  getSiteUrl();
 
 export async function generateMetadata({
   params,
